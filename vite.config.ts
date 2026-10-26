@@ -4,7 +4,17 @@
 //     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
 //     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { defineConfig, type LovableViteTanstackOptions } from "@lovable.dev/vite-tanstack-config";
+import type { NitroConfig } from "nitro/types";
+
+// Nitro route rules become edge routes on Vercel (.vercel/output/config.json). The wrapper types
+// only preset/output/cloudflare but forwards every Nitro option, hence the narrowing below.
+const nitro: NitroConfig = {
+  routeRules: {
+    // The old licence page is gone: keys are made offline, so send old links home.
+    "/activate": { redirect: { to: "/", status: 301 } },
+  },
+};
 
 export default defineConfig({
   tanstackStart: {
@@ -12,10 +22,5 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
-  nitro: {
-    routeRules: {
-      // The old licence page is gone: keys are made offline, so send old links home.
-      "/activate": { redirect: { to: "/", status: 301 } },
-    },
-  },
+  nitro: nitro as NonNullable<LovableViteTanstackOptions["nitro"]>,
 });
