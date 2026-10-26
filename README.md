@@ -10,11 +10,16 @@ Pushing to `main` publishes the site.
 ## Work on it
 
 ```sh
-npm ci
-npm run dev        # http://localhost:8080
-npm run build      # production build
-npm run lint
+bun install
+bun run dev        # http://localhost:8080
+bun run build      # production build
+bun run lint
 ```
+
+`bun.lock` is the only lockfile. Lovable's sandbox installs with Bun and rewrites it; Vercel picks
+the package manager from the lockfile, so it installs with Bun too. Do not add a package-lock.json:
+Vercel prefers it over bun.lock and the two drift apart. `bunfig.toml` refuses package versions
+published less than a day ago.
 
 ## Where things are
 
@@ -25,6 +30,5 @@ npm run lint
 | WhatsApp number and Formspree endpoint | `src/lib/site-config.ts` (the only place they live) |
 | Colours, fonts, theme tokens | `src/styles.css` |
 | Server entry (SSR error page) | `src/server.ts` |
-| Build workaround for the TanStack manifest | `scripts/fix-tanstack-manifest.mjs` |
 
 Do not rewrite pushed history (see `AGENTS.md`): Lovable keeps its own copy of it.
