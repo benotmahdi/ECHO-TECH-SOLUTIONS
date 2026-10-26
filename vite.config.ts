@@ -12,4 +12,10 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  nitro: {
+    routeRules: {
+      // The old licence page is gone: keys are made offline, so send old links home.
+      "/activate": { redirect: { to: "/", status: 301 } },
+    },
+  },
 });
