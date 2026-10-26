@@ -83,7 +83,7 @@ export const en = {
       "Secure licensing",
       "Role-based access",
       "Machine-bound licensing",
-      "Automatic daily backups",
+      "Automatic backup at every start and close",
     ],
   },
   languages: {

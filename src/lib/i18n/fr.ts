@@ -88,7 +88,7 @@ export const fr: Dict = {
       "Licence sécurisée",
       "Accès par rôles",
       "Licence liée à la machine",
-      "Sauvegardes quotidiennes automatiques",
+      "Sauvegarde automatique à chaque démarrage et fermeture",
     ],
   },
   languages: {
