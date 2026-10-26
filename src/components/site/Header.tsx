@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -18,11 +19,11 @@ export function Header() {
   }, []);
 
   const links = [
-    { href: "#home", label: t.nav.home },
-    { href: "#features", label: t.nav.features },
-    { href: "#businesses", label: t.nav.businesses },
-    { href: "#why", label: t.nav.why },
-    { href: "#contact", label: t.nav.contact },
+    { hash: "home", label: t.nav.home },
+    { hash: "features", label: t.nav.features },
+    { hash: "businesses", label: t.nav.businesses },
+    { hash: "why", label: t.nav.why },
+    { hash: "contact", label: t.nav.contact },
   ];
 
   return (
@@ -34,19 +35,20 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#home" className="flex items-center" aria-label="ECHO">
+        <Link to="/" className="flex items-center" aria-label="ECHO">
           <Logo className="h-14 sm:h-16" />
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-7 lg:flex">
           {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+            <Link
+              key={link.hash}
+              to="/"
+              hash={link.hash}
               className="text-sm font-medium text-silver-dim transition-colors hover:text-foreground"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -77,14 +79,15 @@ export function Header() {
         <div className="border-t border-border bg-background/98 px-5 pb-6 pt-4 backdrop-blur-xl lg:hidden">
           <nav className="flex flex-col gap-1">
             {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+              <Link
+                key={link.hash}
+                to="/"
+                hash={link.hash}
                 onClick={() => setOpen(false)}
                 className="rounded-lg px-3 py-3 text-base font-medium text-silver-dim transition-colors hover:bg-secondary hover:text-foreground"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="mt-4 flex flex-col gap-3">

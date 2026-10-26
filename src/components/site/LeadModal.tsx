@@ -3,8 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Check, X } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { FORMSPREE_ENDPOINT, whatsappLink } from "@/lib/site-config";
-
-export type LeadKind = "order" | "demo" | null;
+import type { LeadKind } from "@/lib/lead";
 
 type Fields = { shop: string; phone: string; email: string; os: string };
 

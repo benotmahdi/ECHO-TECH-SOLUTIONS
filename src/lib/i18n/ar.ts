@@ -14,6 +14,7 @@ export const ar: Dict = {
     why: "لماذا ECHO؟",
     contact: "اتصل بنا",
     demo: "اطلب عرضًا تجريبيًا",
+    language: "اللغة",
   },
   hero: {
     eyebrow: "تسيير يشتغل حتى بدون إنترنت",

@@ -12,6 +12,7 @@ export const en = {
     why: "Why ECHO",
     contact: "Contact",
     demo: "Request a Demo",
+    language: "Language",
   },
   hero: {
     eyebrow: "Offline-first business management",

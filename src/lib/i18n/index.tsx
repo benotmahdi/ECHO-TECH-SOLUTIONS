@@ -1,39 +1,9 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
-import { en, type Dict } from "./en";
-import { fr } from "./fr";
-import { ar } from "./ar";
+import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from "react";
+import { useRouter } from "@tanstack/react-router";
+import type { Dict } from "./en";
+import { LANG_COOKIE, LEGACY_LANG_KEY, dictionaries, isLang, readCookie, type Lang } from "./lang";
 
-export type Lang = "en" | "fr" | "ar";
-
-export const dictionaries: Record<Lang, Dict> = { en, fr, ar };
-
-export const langOptions: { code: Lang; flag: string; short: string; label: string }[] = [
-  { code: "en", flag: "🇬🇧", short: "EN", label: "English" },
-  { code: "fr", flag: "🇫🇷", short: "FR", label: "Français" },
-  { code: "ar", flag: "🇩🇿", short: "AR", label: "العربية" },
-];
-
-const STORAGE_KEY = "echo.lang";
-
-export function detectLang(): Lang {
-  if (typeof navigator === "undefined") return "en";
-  const candidates = navigator.languages?.length ? navigator.languages : [navigator.language];
-  for (const raw of candidates) {
-    const code = (raw || "").toLowerCase();
-    if (code.startsWith("ar")) return "ar";
-    if (code.startsWith("fr")) return "fr";
-    if (code.startsWith("en")) return "en";
-  }
-  return "en";
-}
+export type { Lang } from "./lang";
 
 type LangContextValue = {
   lang: Lang;
@@ -44,38 +14,42 @@ type LangContextValue = {
 
 const LangContext = createContext<LangContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+function saveLang(lang: Lang) {
+  const secure = location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${LANG_COOKIE}=${lang}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+}
 
+/** Provides the language the root route resolved; switching saves it and reloads the route data. */
+export function LanguageProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
+  const router = useRouter();
+
+  const setLang = useCallback(
+    (next: Lang) => {
+      saveLang(next);
+      void router.invalidate();
+    },
+    [router],
+  );
+
+  // A choice saved by an earlier version of the site (localStorage only) moves to the cookie once.
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY) as Lang | null;
-    setLangState(stored && stored in dictionaries ? stored : detectLang());
-  }, []);
-
-  const setLang = useCallback((next: Lang) => {
-    setLangState(next);
+    if (readCookie(document.cookie, LANG_COOKIE)) return;
+    let legacy: string | null = null;
     try {
-      window.localStorage.setItem(STORAGE_KEY, next);
+      legacy = window.localStorage.getItem(LEGACY_LANG_KEY);
+      window.localStorage.removeItem(LEGACY_LANG_KEY);
     } catch {
       /* storage unavailable */
     }
+    if (isLang(legacy) && legacy !== lang) setLang(legacy);
+    // Runs once, on the first page of the visit.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const t = dictionaries[lang];
-  const dir = t.dir;
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = dir;
-  }, [lang, dir]);
-
-  useEffect(() => {
-    document.title = t.seo.title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", t.seo.description);
-  }, [t]);
-
-  const value = useMemo(() => ({ lang, setLang, t, dir }), [lang, setLang, t, dir]);
+  const value = useMemo(() => {
+    const t = dictionaries[lang];
+    return { lang, setLang, t, dir: t.dir };
+  }, [lang, setLang]);
 
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
 }

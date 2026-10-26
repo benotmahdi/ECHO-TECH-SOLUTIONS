@@ -14,6 +14,7 @@ export const fr: Dict = {
     why: "Pourquoi ECHO",
     contact: "Contact",
     demo: "Demander une démo",
+    language: "Langue",
   },
   hero: {
     eyebrow: "Gestion d'entreprise hors ligne",

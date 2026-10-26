@@ -1,5 +1,5 @@
 import { createFileRoute, ClientOnly } from "@tanstack/react-router";
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy } from "react";
 import {
   ArrowRight,
   BarChart3,
@@ -29,49 +29,34 @@ import {
   Zap,
 } from "lucide-react";
 
-import { Header } from "@/components/site/Header";
-import { Logo } from "@/components/site/Logo";
-import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { AppMockup } from "@/components/site/AppMockup";
 import { Reveal } from "@/components/site/Reveal";
 import { TiltCard } from "@/components/site/TiltCard";
-import { LeadModal, type LeadKind } from "@/components/site/LeadModal";
-import { LanguageProvider, useLang, useT } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
+import { dictionaries } from "@/lib/i18n/lang";
+import { useOpenLead } from "@/lib/lead";
 import { whatsappLink } from "@/lib/site-config";
 
 const HeroScene = lazy(() => import("@/components/site/HeroScene"));
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "ECHO — Salon & Barbershop Management Software | Offline POS" },
-      {
-        name: "description",
-        content:
-          "ECHO is an offline POS and business management software for barbershops, beauty salons, nail studios and spas. Sales, staff, clients, inventory and cash in one app.",
-      },
-      { property: "og:title", content: "ECHO — Your Business. Under Control." },
-      {
-        property: "og:description",
-        content:
-          "Manage sales, staff, clients, inventory and cash flow from one powerful application — even without internet. Available in English, French and Arabic.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
-  }),
-  component: IndexRoute,
+  head: ({ match }) => {
+    const t = dictionaries[match.context.lang];
+    return {
+      meta: [
+        { title: t.seo.title },
+        { name: "description", content: t.seo.description },
+        { property: "og:title", content: t.seo.title },
+        { property: "og:description", content: t.seo.description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: "/" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: "/" }],
+    };
+  },
+  component: SiteContent,
 });
-
-function IndexRoute() {
-  return (
-    <LanguageProvider>
-      <SiteContent />
-    </LanguageProvider>
-  );
-}
 
 function Kicker({ children }: { children: React.ReactNode }) {
   return (
@@ -91,8 +76,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 
 function SiteContent() {
   const t = useT();
-  const { dir } = useLang();
-  const [lead, setLead] = useState<LeadKind>(null);
+  const setLead = useOpenLead();
   const v3 = t.v3;
 
   const moduleIcons = [ScanBarcode, Users, UserSquare2, Boxes, Wallet, BarChart3];
@@ -103,9 +87,7 @@ function SiteContent() {
   const variantIcons = [Scissors, Sparkles, Flower2];
 
   return (
-    <div dir={dir} className="min-h-screen bg-background font-body text-foreground">
-      <Header />
-
+    <>
       {/* HERO */}
       <section id="home" className="relative overflow-hidden pb-20 pt-28 sm:pt-36">
         {/* Animated Mesh Gradient Background */}
@@ -507,41 +489,6 @@ function SiteContent() {
           </Reveal>
         </div>
       </section>
-
-      {/* FOOTER */}
-      <footer className="border-t border-border/60 py-12">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-sm">
-            <Logo className="h-12" />
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.footer.tagline}</p>
-          </div>
-          <div className="flex flex-col gap-4">
-            <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-silver-dim">
-              <a href="#home" className="transition-colors hover:text-foreground">
-                {t.nav.home}
-              </a>
-              <a href="#features" className="transition-colors hover:text-foreground">
-                {t.nav.features}
-              </a>
-              <a href="#businesses" className="transition-colors hover:text-foreground">
-                {t.nav.businesses}
-              </a>
-              <a href="#why" className="transition-colors hover:text-foreground">
-                {t.nav.why}
-              </a>
-              <a href="#contact" className="transition-colors hover:text-foreground">
-                {t.nav.contact}
-              </a>
-            </nav>
-            <LanguageSwitcher className="self-start" />
-          </div>
-        </div>
-        <p className="mx-auto mt-10 max-w-7xl px-5 text-xs text-muted-foreground sm:px-8">
-          © {new Date().getFullYear()} ECHO. {t.footer.rights}
-        </p>
-      </footer>
-
-      <LeadModal kind={lead} onClose={() => setLead(null)} />
-    </div>
+    </>
   );
 }
