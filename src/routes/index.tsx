@@ -118,7 +118,7 @@ function SiteContent() {
                   {v3.hero.demo}
                 </button>
                 <a
-                  href={whatsappLink(t.hero.cta)}
+                  href={whatsappLink(t.whatsapp.message)}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-silver-dim transition-colors hover:text-foreground"
@@ -469,7 +469,7 @@ function SiteContent() {
                 {v3.hero.demo}
               </button>
               <a
-                href={whatsappLink(t.finalCta.cta)}
+                href={whatsappLink(t.whatsapp.message)}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"

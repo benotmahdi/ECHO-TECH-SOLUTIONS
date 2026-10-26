@@ -13,7 +13,7 @@ export const fr: Dict = {
     businesses: "Entreprises",
     why: "Pourquoi ECHO",
     contact: "Contact",
-    demo: "Demander une démo",
+    demo: "Réserver une démo",
     language: "Langue",
   },
   hero: {
@@ -76,6 +76,7 @@ export const fr: Dict = {
     kicker: "WhatsApp",
     title: "Restez proche de vos clients.",
     body: "Envoyez les tickets et gardez le contact avec vos clients directement depuis ECHO.",
+    message: "Bonjour, j'aimerais en savoir plus sur ECHO.",
     points: ["Envoi des tickets par WhatsApp", "Communication avec les clients"],
   },
   security: {
@@ -166,10 +167,10 @@ export const fr: Dict = {
   v3: {
     hero: {
       badge: "Moteur de caisse professionnel",
-      title: "La caisse hors ligne indestructible.",
-      sub: "Aucune connexion requise. Contrôle total de la caisse. Conçu avec une précision militaire pour le secteur de la beauté.",
+      title: "La caisse qui ne s'arrête jamais, même hors ligne.",
+      sub: "Aucune connexion requise. Contrôle total de la caisse. Pensé pour le comptoir des barbiers, des salons et des spas.",
       order: "Commander",
-      demo: "Essayer la démo",
+      demo: "Réserver une démo",
     },
     variants: {
       kicker: "Trois variantes",
@@ -188,7 +189,7 @@ export const fr: Dict = {
         {
           name: "SpaOS",
           tag: "Pour les spas haut de gamme",
-          desc: "Massages, soins du visage, planning des cabines et abonnements.",
+          desc: "Massages, soins du visage, historique des soins et commissions du personnel.",
         },
       ],
     },
@@ -205,8 +206,8 @@ export const fr: Dict = {
           desc: "Votre logiciel vous appartient. Licence à vie disponible, sans loyer mensuel.",
         },
         {
-          name: "Synchronisation totale",
-          desc: "Personnel, clients, stock et matériel dans un seul système.",
+          name: "Tout en un",
+          desc: "Personnel, clients, stock et caisse dans un seul système.",
         },
       ],
     },
@@ -220,11 +221,11 @@ export const fr: Dict = {
       submit: "Envoyer ma commande",
     },
     demo: {
-      title: "Essayer la démo gratuite",
-      sub: "Laissez vos coordonnées et nous vous envoyons la démo.",
+      title: "Réserver une démo",
+      sub: "Laissez vos coordonnées : nous vous montrons ECHO en direct, dans votre établissement ou en appel vidéo WhatsApp.",
       email: "Adresse e-mail",
       phone: "Numéro de téléphone",
-      submit: "Recevoir la démo",
+      submit: "Réserver ma démo",
     },
     form: {
       sending: "Envoi...",

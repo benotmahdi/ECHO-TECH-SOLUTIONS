@@ -11,7 +11,7 @@ export const en = {
     businesses: "Businesses",
     why: "Why ECHO",
     contact: "Contact",
-    demo: "Request a Demo",
+    demo: "Book a demo",
     language: "Language",
   },
   hero: {
@@ -71,6 +71,7 @@ export const en = {
     kicker: "WhatsApp",
     title: "Stay connected with your clients.",
     body: "Send receipts and stay in touch with your clients straight from ECHO.",
+    message: "Hello, I would like to know more about ECHO.",
     points: ["Send receipts over WhatsApp", "Client communication support"],
   },
   security: {
@@ -160,10 +161,10 @@ export const en = {
   v3: {
     hero: {
       badge: "Enterprise POS engine",
-      title: "The Indestructible Offline POS.",
-      sub: "Zero internet required. Total cash control. Built with military precision for the beauty industry.",
+      title: "The POS that never stops, even offline.",
+      sub: "Zero internet required. Total cash control. Built for the counter of barbershops, salons and spas.",
       order: "Order Now",
-      demo: "Try Free Demo",
+      demo: "Book a demo",
     },
     variants: {
       kicker: "Three variants",
@@ -182,7 +183,7 @@ export const en = {
         {
           name: "SpaOS",
           tag: "For Premium Spas",
-          desc: "Massages, facials, cabin planning and package memberships.",
+          desc: "Massages, facials, treatment history and staff commissions.",
         },
       ],
     },
@@ -199,8 +200,8 @@ export const en = {
           desc: "Own your software. Lifetime license available, no monthly rent.",
         },
         {
-          name: "Total Synchronization",
-          desc: "Staff, CRM, inventory and hardware working as one system.",
+          name: "All in One",
+          desc: "Staff, clients, stock and cash in one system.",
         },
       ],
     },
@@ -214,11 +215,11 @@ export const en = {
       submit: "Send my order",
     },
     demo: {
-      title: "Try the free demo",
-      sub: "Leave your details and we will send the demo build.",
+      title: "Book a demo",
+      sub: "Leave your details and we will show you ECHO live, at your shop or on a WhatsApp video call.",
       email: "Email address",
       phone: "Phone number",
-      submit: "Get the demo",
+      submit: "Book my demo",
     },
     form: {
       sending: "Sending...",

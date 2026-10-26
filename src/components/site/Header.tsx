@@ -5,10 +5,11 @@ import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 import { useT } from "@/lib/i18n";
-import { whatsappLink } from "@/lib/site-config";
+import { useOpenLead } from "@/lib/lead";
 
 export function Header() {
   const t = useT();
+  const openLead = useOpenLead();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -56,14 +57,13 @@ export function Header() {
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher />
           <ThemeToggle />
-          <a
-            href={whatsappLink(t.finalCta.title)}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5"
+          <button
+            type="button"
+            onClick={() => openLead("demo")}
+            className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-primary-hover"
           >
             {t.nav.demo}
-          </a>
+          </button>
         </div>
 
         <button
@@ -97,14 +97,16 @@ export function Header() {
               <LanguageSwitcher />
               <ThemeToggle />
             </div>
-            <a
-              href={whatsappLink(t.finalCta.title)}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full bg-primary px-5 py-3 text-center text-sm font-semibold text-primary-foreground"
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openLead("demo");
+              }}
+              className="rounded-full bg-primary px-5 py-3 text-center text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
             >
               {t.nav.demo}
-            </a>
+            </button>
           </div>
         </div>
       ) : null}
