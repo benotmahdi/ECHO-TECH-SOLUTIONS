@@ -17,11 +17,6 @@ export const en = {
     language: "Language",
   },
   hero: {
-    eyebrow: "Offline-first business management",
-    title: "Your Business. Under Control.",
-    sub: "Manage sales, staff, clients, inventory, cash flow and business performance from one powerful application — even without internet.",
-    cta: "Request a Demo",
-    cta2: "Discover ECHO",
     whatsapp: "WhatsApp",
   },
   businesses: {
@@ -150,7 +145,6 @@ export const en = {
   },
   finalCta: {
     title: "Ready to take control of your business?",
-    cta: "Request a Demo",
     whatsapp: "Chat on WhatsApp",
   },
   theme: {

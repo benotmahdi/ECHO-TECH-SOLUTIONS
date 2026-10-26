@@ -19,11 +19,6 @@ export const fr: Dict = {
     language: "Langue",
   },
   hero: {
-    eyebrow: "Gestion d'entreprise hors ligne",
-    title: "Votre entreprise. Sous contrôle.",
-    sub: "Gérez vos ventes, votre équipe, vos clients, votre stock, votre caisse et les performances de votre activité depuis une seule application — même sans connexion Internet.",
-    cta: "Demander une démo",
-    cta2: "Découvrir ECHO",
     whatsapp: "WhatsApp",
   },
   businesses: {
@@ -155,7 +150,6 @@ export const fr: Dict = {
   },
   finalCta: {
     title: "Prêt à reprendre le contrôle de votre activité ?",
-    cta: "Demander une démo",
     whatsapp: "Discuter sur WhatsApp",
   },
   theme: {
