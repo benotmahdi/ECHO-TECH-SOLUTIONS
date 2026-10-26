@@ -12,6 +12,7 @@ export const en = {
     why: "Why ECHO",
     contact: "Contact",
     demo: "Book a demo",
+    support: "Support",
     privacy: "Privacy",
     language: "Language",
   },
@@ -155,7 +156,55 @@ export const en = {
   theme: {
     dark: "Dark theme",
   },
+  support: {
+    title: "Support",
+    description:
+      "ECHO support: installing, activating, backups, working offline, WhatsApp receipts, languages, and a form to reach us.",
+    lede: "Answers to the usual questions, and a way to reach us when they are not enough.",
+    faqTitle: "Common questions",
+    faq: [
+      {
+        q: "How do I install ECHO?",
+        a: "Copy the ECHO folder we give you to C:\\ECHO, put a shortcut to ECHO.exe on the desktop and open it. It needs Windows 10 or later, 4 GB of memory, 500 MB of free space and a screen of at least 1366 × 768. We can install it with you, at your shop or on a WhatsApp video call.",
+      },
+      {
+        q: "How do I activate it?",
+        a: "On the first launch, type the activation key we send you, then choose your kind of business: barbershop, salon or spa. That choice is permanent: it turns ECHO into BarberOS, SalonOS or SpaOS. No internet is needed.",
+      },
+      {
+        q: "Is my data backed up?",
+        a: "ECHO copies its database each time it starts and each time it closes, into the backups folder next to ECHO.exe, and keeps the last 30 copies. You can make one at any time in Settings › Data & backups › Backup Now. Copy that folder to a USB stick from time to time, in case the computer fails.",
+      },
+      {
+        q: "Does it work without internet?",
+        a: "Yes. Sales, staff, clients, stock, the cash drawer and the reports all work offline, and your data stays on your computer. Only sending a receipt on WhatsApp needs a connection.",
+      },
+      {
+        q: "How do WhatsApp receipts work?",
+        a: "Turn on Settings › Receipts & WhatsApp › Offer to send receipts on WhatsApp. After a sale, press Send receipt on WhatsApp: ECHO opens the client's chat in WhatsApp Desktop with the receipt copied. Paste it (Ctrl+V) and send.",
+      },
+      {
+        q: "Which languages does it speak?",
+        a: "French, English, Arabic, Spanish, Italian and Portuguese. Change it in Settings › Appearance & language.",
+      },
+      {
+        q: "Where do I find the version and the machine ID?",
+        a: "In the app, open Help › About. Send us both when you ask for help: we find the problem faster.",
+      },
+    ],
+    formTitle: "Ask us",
+    formSub: "Write to us here or on WhatsApp. We answer in English, French or Arabic.",
+    name: "Your name",
+    email: "Email address",
+    phone: "Phone number (optional)",
+    message: "Your message",
+    messageHint: "If you can, add your ECHO version and machine ID (Help › About).",
+    submit: "Send to support",
+    successTitle: "Message received.",
+    successBody: "We will answer by email or phone as soon as we can.",
+  },
   privacy: {
+    supportLink: "Open the support form",
     whatsapp: "Write to us on WhatsApp",
     title: "Privacy",
     description:

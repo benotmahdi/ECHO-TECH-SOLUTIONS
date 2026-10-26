@@ -14,6 +14,7 @@ export const fr: Dict = {
     why: "Pourquoi ECHO",
     contact: "Contact",
     demo: "Réserver une démo",
+    support: "Assistance",
     privacy: "Confidentialité",
     language: "Langue",
   },
@@ -160,7 +161,57 @@ export const fr: Dict = {
   theme: {
     dark: "Thème sombre",
   },
+  support: {
+    title: "Assistance",
+    description:
+      "Assistance ECHO : installation, activation, sauvegardes, fonctionnement hors ligne, reçus WhatsApp, langues, et un formulaire pour nous joindre.",
+    lede: "Les réponses aux questions courantes, et de quoi nous joindre si elles ne suffisent pas.",
+    faqTitle: "Questions fréquentes",
+    faq: [
+      {
+        q: "Comment installer ECHO ?",
+        a: "Copiez le dossier ECHO que nous vous remettons dans C:\\ECHO, placez un raccourci vers ECHO.exe sur le bureau et lancez-le. Il faut Windows 10 ou plus récent, 4 Go de mémoire, 500 Mo d'espace libre et un écran d'au moins 1366 × 768. Nous pouvons l'installer avec vous, dans votre établissement ou en appel vidéo WhatsApp.",
+      },
+      {
+        q: "Comment l'activer ?",
+        a: "Au premier lancement, saisissez la clé d'activation que nous vous envoyons, puis choisissez votre type d'établissement : barbier, salon ou spa. Ce choix est définitif : ECHO devient BarberOS, SalonOS ou SpaOS. Aucune connexion n'est nécessaire.",
+      },
+      {
+        q: "Mes données sont-elles sauvegardées ?",
+        a: "ECHO copie sa base de données à chaque démarrage et à chaque fermeture, dans le dossier backups à côté d'ECHO.exe, et garde les 30 dernières copies. Vous pouvez en faire une à tout moment dans Paramètres › Données & sauvegardes › Sauvegarder Maintenant. Copiez ce dossier sur une clé USB de temps en temps, au cas où l'ordinateur tomberait en panne.",
+      },
+      {
+        q: "Fonctionne-t-il sans Internet ?",
+        a: "Oui. Ventes, personnel, clients, stock, caisse et rapports fonctionnent hors ligne, et vos données restent sur votre ordinateur. Seul l'envoi d'un reçu sur WhatsApp demande une connexion.",
+      },
+      {
+        q: "Comment marchent les reçus WhatsApp ?",
+        a: "Activez Paramètres › Reçus & WhatsApp › Proposer l'envoi des reçus par WhatsApp. Après une vente, appuyez sur Envoyer le reçu sur WhatsApp : ECHO ouvre la conversation du client dans WhatsApp Desktop avec le reçu copié. Collez-le (Ctrl+V) et envoyez.",
+      },
+      {
+        q: "Quelles langues parle-t-il ?",
+        a: "Français, anglais, arabe, espagnol, italien et portugais. Changez-la dans Paramètres › Apparence & langue.",
+      },
+      {
+        q: "Où trouver la version et l'identifiant machine ?",
+        a: "Dans l'application, ouvrez Aide › À propos. Envoyez-nous les deux quand vous demandez de l'aide : nous trouvons le problème plus vite.",
+      },
+    ],
+    formTitle: "Nous écrire",
+    formSub:
+      "Écrivez-nous ici ou sur WhatsApp. Nous répondons en français, en anglais ou en arabe.",
+    name: "Votre nom",
+    email: "Adresse e-mail",
+    phone: "Numéro de téléphone (facultatif)",
+    message: "Votre message",
+    messageHint:
+      "Si possible, ajoutez la version d'ECHO et l'identifiant machine (Aide › À propos).",
+    submit: "Envoyer à l'assistance",
+    successTitle: "Message reçu.",
+    successBody: "Nous vous répondons par e-mail ou par téléphone dès que possible.",
+  },
   privacy: {
+    supportLink: "Ouvrir le formulaire d'assistance",
     whatsapp: "Écrivez-nous sur WhatsApp",
     title: "Confidentialité",
     description:

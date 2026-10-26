@@ -32,6 +32,9 @@ export function Footer() {
                 {link.label}
               </Link>
             ))}
+            <Link to="/support" className="transition-colors hover:text-foreground">
+              {t.nav.support}
+            </Link>
             <Link to="/privacy" className="transition-colors hover:text-foreground">
               {t.nav.privacy}
             </Link>

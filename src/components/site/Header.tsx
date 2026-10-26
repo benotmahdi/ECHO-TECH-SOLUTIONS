@@ -52,6 +52,12 @@ export function Header() {
               {link.label}
             </Link>
           ))}
+          <Link
+            to="/support"
+            className="text-sm font-medium text-silver-dim transition-colors hover:text-foreground [&.active]:text-gold"
+          >
+            {t.nav.support}
+          </Link>
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -91,6 +97,13 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              to="/support"
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-3 py-3 text-base font-medium text-silver-dim transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              {t.nav.support}
+            </Link>
           </nav>
           <div className="mt-4 flex flex-col gap-3">
             <div className="flex items-center gap-3">

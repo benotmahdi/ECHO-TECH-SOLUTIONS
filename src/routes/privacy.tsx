@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/lang";
@@ -45,13 +45,22 @@ function PrivacyPage() {
         ))}
       </div>
 
-      <WhatsAppLink
-        message={t.whatsapp.message}
-        className="mt-10 inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
-      >
-        <MessageCircle className="h-4 w-4" />
-        {p.whatsapp}
-      </WhatsAppLink>
+      <div className="mt-10 flex flex-wrap gap-3">
+        <Link
+          to="/support"
+          hash="ask"
+          className="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+        >
+          {p.supportLink}
+        </Link>
+        <WhatsAppLink
+          message={t.whatsapp.message}
+          className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+        >
+          <MessageCircle className="h-4 w-4" />
+          {p.whatsapp}
+        </WhatsAppLink>
+      </div>
     </article>
   );
 }
