@@ -12,6 +12,7 @@ export const en = {
     why: "Why ECHO",
     contact: "Contact",
     demo: "Book a demo",
+    privacy: "Privacy",
     language: "Language",
   },
   hero: {
@@ -153,6 +154,63 @@ export const en = {
   },
   theme: {
     dark: "Dark theme",
+  },
+  privacy: {
+    whatsapp: "Write to us on WhatsApp",
+    title: "Privacy",
+    description:
+      "What the ECHO website collects through its forms, why, where it goes, how long it is kept and how to have it deleted.",
+    lede: "What this site collects, why, and what you can ask us to do with it.",
+    updated: "Last updated: 26 October 2026",
+    sections: [
+      {
+        title: "What the forms collect",
+        paragraphs: [
+          "The order form: your shop name, email address, phone number and the setup you choose (BarberOS, SalonOS or SpaOS).",
+          "The demo form: your email address and phone number.",
+          "The support form: your name, email address, your phone number if you give it, and your message. You may add the ECHO version and machine ID shown in the app (Help › About) so we can help you faster.",
+          "Nothing else: no account, no payment details.",
+        ],
+      },
+      {
+        title: "Why",
+        paragraphs: [
+          "To answer you: prepare your licence offer, book your demo and help you with the app. We do not use it for advertising, and we never sell it or pass it on for marketing.",
+        ],
+      },
+      {
+        title: "Where it goes",
+        paragraphs: [
+          "Form messages go through Formspree (formspree.io), a form service based in the United States, which stores them and forwards them to us by email.",
+          "If you write to us on WhatsApp, the conversation goes through WhatsApp (Meta) under its own privacy policy.",
+          "The site is hosted by Vercel (United States), which keeps short technical logs, such as IP addresses, to deliver and protect it.",
+          "No audience measurement, no advertising trackers, no fonts or scripts from other sites.",
+        ],
+      },
+      {
+        title: "On your device",
+        paragraphs: [
+          "A cookie named echo_lang remembers the language you pick, and your browser's storage remembers the light or dark theme. Neither identifies you.",
+        ],
+      },
+      {
+        title: "How long we keep it",
+        paragraphs: [
+          "Requests that do not lead to an order: at most 12 months after our last exchange. Customers: for as long as we provide your licence and support, then as long as the law requires for accounting.",
+        ],
+      },
+      {
+        title: "Your rights",
+        paragraphs: [
+          "Under Algerian Law 18-07 of 10 June 2018 on the protection of personal data, you can ask to see, correct or delete what we hold about you, and object to its use. Ask through the support form or on WhatsApp; we answer within one month.",
+          "You can also complain to the national authority for the protection of personal data (ANPDP).",
+        ],
+      },
+      {
+        title: "Contact",
+        paragraphs: ["Write to ECHO through the support form or on WhatsApp."],
+      },
+    ],
   },
   footer: {
     tagline: "Offline-first management software for barbershops, salons, nail studios and spas.",

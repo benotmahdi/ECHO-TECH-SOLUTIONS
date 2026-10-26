@@ -14,6 +14,7 @@ export const fr: Dict = {
     why: "Pourquoi ECHO",
     contact: "Contact",
     demo: "Réserver une démo",
+    privacy: "Confidentialité",
     language: "Langue",
   },
   hero: {
@@ -158,6 +159,63 @@ export const fr: Dict = {
   },
   theme: {
     dark: "Thème sombre",
+  },
+  privacy: {
+    whatsapp: "Écrivez-nous sur WhatsApp",
+    title: "Confidentialité",
+    description:
+      "Ce que le site ECHO recueille par ses formulaires, pourquoi, où les données vont, combien de temps elles sont gardées et comment les faire supprimer.",
+    lede: "Ce que ce site recueille, pourquoi, et ce que vous pouvez nous demander d'en faire.",
+    updated: "Dernière mise à jour : 26 octobre 2026",
+    sections: [
+      {
+        title: "Ce que les formulaires recueillent",
+        paragraphs: [
+          "Le formulaire de commande : le nom de votre établissement, votre adresse e-mail, votre numéro de téléphone et la configuration choisie (BarberOS, SalonOS ou SpaOS).",
+          "Le formulaire de démo : votre adresse e-mail et votre numéro de téléphone.",
+          "Le formulaire d'assistance : votre nom, votre adresse e-mail, votre téléphone si vous le donnez, et votre message. Vous pouvez y ajouter la version d'ECHO et l'identifiant machine affichés dans l'application (Aide › À propos) pour que nous vous aidions plus vite.",
+          "Rien d'autre : pas de compte, pas de données de paiement.",
+        ],
+      },
+      {
+        title: "Pourquoi",
+        paragraphs: [
+          "Pour vous répondre : préparer votre offre de licence, réserver votre démo et vous aider avec l'application. Nous ne nous en servons pas pour de la publicité, et nous ne les vendons ni ne les cédons jamais à des fins commerciales.",
+        ],
+      },
+      {
+        title: "Où elles vont",
+        paragraphs: [
+          "Les messages des formulaires passent par Formspree (formspree.io), un service de formulaires établi aux États-Unis, qui les conserve et nous les transmet par e-mail.",
+          "Si vous nous écrivez sur WhatsApp, la conversation passe par WhatsApp (Meta), selon sa propre politique de confidentialité.",
+          "Le site est hébergé par Vercel (États-Unis), qui garde de courts journaux techniques, comme les adresses IP, pour le servir et le protéger.",
+          "Aucune mesure d'audience, aucun traceur publicitaire, aucune police ni aucun script venant d'autres sites.",
+        ],
+      },
+      {
+        title: "Sur votre appareil",
+        paragraphs: [
+          "Un cookie nommé echo_lang retient la langue choisie, et le stockage de votre navigateur retient le thème clair ou sombre. Aucun des deux ne vous identifie.",
+        ],
+      },
+      {
+        title: "Durée de conservation",
+        paragraphs: [
+          "Demandes sans suite : 12 mois au plus après notre dernier échange. Clients : tant que nous assurons votre licence et l'assistance, puis le temps exigé par la loi pour la comptabilité.",
+        ],
+      },
+      {
+        title: "Vos droits",
+        paragraphs: [
+          "Selon la loi algérienne n° 18-07 du 10 juin 2018 relative à la protection des données à caractère personnel, vous pouvez demander à consulter, corriger ou supprimer ce que nous détenons sur vous, et vous opposer à son utilisation. Faites-le par le formulaire d'assistance ou sur WhatsApp ; nous répondons sous un mois.",
+          "Vous pouvez aussi saisir l'Autorité nationale de protection des données à caractère personnel (ANPDP).",
+        ],
+      },
+      {
+        title: "Contact",
+        paragraphs: ["Écrivez à ECHO par le formulaire d'assistance ou sur WhatsApp."],
+      },
+    ],
   },
   footer: {
     tagline:

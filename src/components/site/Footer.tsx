@@ -32,6 +32,9 @@ export function Footer() {
                 {link.label}
               </Link>
             ))}
+            <Link to="/privacy" className="transition-colors hover:text-foreground">
+              {t.nav.privacy}
+            </Link>
           </nav>
           <LanguageSwitcher className="self-start" />
         </div>
