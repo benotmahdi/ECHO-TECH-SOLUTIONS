@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/lang";
-import { whatsappLink } from "@/lib/site-config";
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 
 export const Route = createFileRoute("/privacy")({
   head: ({ match }) => {
@@ -45,15 +45,13 @@ function PrivacyPage() {
         ))}
       </div>
 
-      <a
-        href={whatsappLink(t.whatsapp.message)}
-        target="_blank"
-        rel="noopener noreferrer"
+      <WhatsAppLink
+        message={t.whatsapp.message}
         className="mt-10 inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
       >
         <MessageCircle className="h-4 w-4" />
         {p.whatsapp}
-      </a>
+      </WhatsAppLink>
     </article>
   );
 }

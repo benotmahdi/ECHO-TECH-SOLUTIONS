@@ -35,7 +35,7 @@ import { TiltCard } from "@/components/site/TiltCard";
 import { useT } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/lang";
 import { useOpenLead } from "@/lib/lead";
-import { whatsappLink } from "@/lib/site-config";
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 
 const HeroScene = lazy(() => import("@/components/site/HeroScene"));
 
@@ -117,15 +117,13 @@ function SiteContent() {
                 >
                   {v3.hero.demo}
                 </button>
-                <a
-                  href={whatsappLink(t.whatsapp.message)}
-                  target="_blank"
-                  rel="noreferrer"
+                <WhatsAppLink
+                  message={t.whatsapp.message}
                   className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-silver-dim transition-colors hover:text-foreground"
                 >
                   <MessageCircle className="h-4 w-4" />
                   {t.hero.whatsapp}
-                </a>
+                </WhatsAppLink>
               </div>
             </Reveal>
 
@@ -468,15 +466,13 @@ function SiteContent() {
               >
                 {v3.hero.demo}
               </button>
-              <a
-                href={whatsappLink(t.whatsapp.message)}
-                target="_blank"
-                rel="noreferrer"
+              <WhatsAppLink
+                message={t.whatsapp.message}
                 className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
               >
                 <MessageCircle className="h-4 w-4" />
                 {t.finalCta.whatsapp}
-              </a>
+              </WhatsAppLink>
             </div>
           </Reveal>
         </div>
