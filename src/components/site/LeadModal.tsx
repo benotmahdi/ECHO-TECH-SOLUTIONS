@@ -157,6 +157,7 @@ function LeadForm({ kind, onDone }: { kind: Exclude<LeadKind, null>; onDone: () 
           id={id("email")}
           name="email"
           type="email"
+          dir="ltr"
           inputMode="email"
           label={copy.email}
           autoComplete="email"
@@ -170,6 +171,7 @@ function LeadForm({ kind, onDone }: { kind: Exclude<LeadKind, null>; onDone: () 
           id={id("phone")}
           name="phone"
           type="tel"
+          dir="ltr"
           inputMode="tel"
           label={copy.phone}
           autoComplete="tel"

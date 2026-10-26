@@ -88,10 +88,13 @@ export function TextArea({
   );
 }
 
-/** Off-screen and out of the tab order: people never fill it, form-filling bots do. */
+/**
+ * Clipped to nothing and out of the tab order: people never fill it, form-filling bots do.
+ * (Not pushed off-screen: a far negative offset becomes scrollable width in right-to-left pages.)
+ */
 export function Honeypot({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
-    <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+    <div aria-hidden="true" className="sr-only">
       <label>
         Leave this empty
         <input
