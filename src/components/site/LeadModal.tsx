@@ -80,7 +80,7 @@ export function LeadModal({ kind, onClose }: { kind: LeadKind; onClose: () => vo
   };
 
   const field =
-    "mt-2 w-full rounded-xl border border-border bg-secondary/40 px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary/70";
+    "mt-2 w-full rounded-xl border border-border bg-secondary/40 px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold/70";
 
   return (
     <AnimatePresence>
@@ -89,7 +89,7 @@ export function LeadModal({ kind, onClose }: { kind: LeadKind; onClose: () => vo
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-sm"
         onClick={onClose}
       >
         <motion.div
@@ -101,7 +101,7 @@ export function LeadModal({ kind, onClose }: { kind: LeadKind; onClose: () => vo
           role="dialog"
           aria-modal="true"
           aria-label={copy.title}
-          className="relative w-full max-w-lg rounded-3xl border border-border bg-card p-7 shadow-[0_40px_120px_-40px_hsl(0_0%_0%)]"
+          className="relative w-full max-w-lg rounded-3xl border border-border bg-card p-7 shadow-modal"
         >
           <button
             type="button"
@@ -114,7 +114,7 @@ export function LeadModal({ kind, onClose }: { kind: LeadKind; onClose: () => vo
 
           {status === "done" ? (
             <div className="py-6 text-center">
-              <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary/15 text-primary">
+              <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary/15 text-gold">
                 <Check className="h-7 w-7" />
               </span>
               <h3 className="mt-5 text-xl font-semibold text-foreground">{v3.form.successTitle}</h3>
@@ -129,7 +129,7 @@ export function LeadModal({ kind, onClose }: { kind: LeadKind; onClose: () => vo
             </div>
           ) : (
             <form onSubmit={submit} noValidate>
-              <h3 className="text-2xl font-semibold text-gradient">{copy.title}</h3>
+              <h3 className="text-2xl font-semibold text-foreground">{copy.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{copy.sub}</p>
 
               <div className="mt-6 space-y-4">
@@ -192,7 +192,7 @@ export function LeadModal({ kind, onClose }: { kind: LeadKind; onClose: () => vo
                           onClick={() => setValues((v) => ({ ...v, os: option }))}
                           className={`rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${
                             values.os === option
-                              ? "border-primary/70 bg-primary/12 text-primary"
+                              ? "border-gold/70 bg-primary/12 text-gold"
                               : "border-border text-silver-dim hover:text-foreground"
                           }`}
                         >
@@ -211,7 +211,7 @@ export function LeadModal({ kind, onClose }: { kind: LeadKind; onClose: () => vo
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="mt-7 w-full rounded-full bg-gradient-fire px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-60"
+                className="mt-7 w-full rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-60"
               >
                 {status === "sending" ? v3.form.sending : copy.submit}
               </button>

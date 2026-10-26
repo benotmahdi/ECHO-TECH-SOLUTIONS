@@ -155,6 +155,9 @@ export const fr: Dict = {
     cta: "Demander une démo",
     whatsapp: "Discuter sur WhatsApp",
   },
+  theme: {
+    dark: "Thème sombre",
+  },
   footer: {
     tagline:
       "Logiciel de gestion hors ligne pour salons de coiffure, instituts de beauté, ongleries et spas.",

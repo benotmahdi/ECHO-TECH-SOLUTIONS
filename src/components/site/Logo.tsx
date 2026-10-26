@@ -1,3 +1,3 @@
 export function Logo({ className = "h-9" }: { className?: string }) {
-  return <img src="/logo.png" alt="ECHO" className={`${className} w-auto object-contain`} />;
+  return <span role="img" aria-label="ECHO" className={`logo-mark ${className}`} />;
 }

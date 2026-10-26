@@ -26,7 +26,10 @@ const COMMISSION_PERCENT = 40;
 function Bar({ value }: { value: number }) {
   return (
     <div className="flex h-full flex-col justify-end">
-      <div className="w-full rounded-t-sm bg-gradient-fire" style={{ height: `${value}%` }} />
+      <div
+        className="w-full rounded-t-sm bg-primary hover:bg-primary-hover"
+        style={{ height: `${value}%` }}
+      />
     </div>
   );
 }
@@ -134,7 +137,7 @@ export function AppMockup() {
             <Money amount={CART.reduce((sum, i) => sum + PRICES[i]!, 0)} />
           </span>
         </div>
-        <div className="mt-3 rounded-md bg-gradient-fire py-2 text-center text-xs font-semibold text-primary-foreground">
+        <div className="mt-3 rounded-md bg-primary hover:bg-primary-hover py-2 text-center text-xs font-semibold text-primary-foreground">
           {u.checkout}
         </div>
       </div>
@@ -178,7 +181,7 @@ export function AppMockup() {
               </p>
             </div>
           </div>
-          <span className="text-xs font-semibold text-primary">
+          <span className="text-xs font-semibold text-gold">
             <Money amount={(Number(services) * COMMISSION_PERCENT) / 100} />
           </span>
         </div>
@@ -256,7 +259,7 @@ export function AppMockup() {
                 onClick={() => setTab(i)}
                 className={`flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-start text-[11px] font-medium transition-colors ${
                   tab === i
-                    ? "bg-primary/15 text-primary"
+                    ? "bg-primary/15 text-gold"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >

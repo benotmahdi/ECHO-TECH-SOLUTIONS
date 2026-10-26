@@ -150,6 +150,9 @@ export const en = {
     cta: "Request a Demo",
     whatsapp: "Chat on WhatsApp",
   },
+  theme: {
+    dark: "Dark theme",
+  },
   footer: {
     tagline: "Offline-first management software for barbershops, salons, nail studios and spas.",
     rights: "All rights reserved.",

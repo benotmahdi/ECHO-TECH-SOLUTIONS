@@ -14,6 +14,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { LanguageProvider } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/lang";
 import { resolveLang } from "@/lib/i18n/resolve-lang";
+import { THEME_SCRIPT } from "@/lib/theme";
 
 // The two faces the first screen needs, so text does not wait for the stylesheet to find them.
 const FONT_PRELOADS = {
@@ -34,7 +35,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
           >
             Go home
           </Link>
@@ -63,7 +64,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
           >
             Try again
           </button>
@@ -116,9 +117,11 @@ export const Route = createRootRoute({
 function RootShell({ children }: { children: ReactNode }) {
   const { lang } = Route.useRouteContext();
   return (
-    <html lang={lang} dir={dictionaries[lang].dir}>
+    // data-theme and the theme-color meta are set by THEME_SCRIPT before React hydrates.
+    <html lang={lang} dir={dictionaries[lang].dir} suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
         {children}

@@ -17,7 +17,7 @@ export function Footer() {
     <footer className="border-t border-border/60 py-12">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
-          <Logo className="h-12" />
+          <Logo className="h-10" />
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.footer.tagline}</p>
         </div>
         <div className="flex flex-col gap-4">

@@ -60,7 +60,7 @@ export const Route = createFileRoute("/")({
 
 function Kicker({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
       {children}
     </span>
   );
@@ -68,7 +68,7 @@ function Kicker({ children }: { children: React.ReactNode }) {
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight text-gradient sm:text-4xl md:text-[2.75rem]">
+    <h2 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight text-foreground sm:text-4xl md:text-[2.75rem]">
       {children}
     </h2>
   );
@@ -90,20 +90,12 @@ function SiteContent() {
     <>
       {/* HERO */}
       <section id="home" className="relative overflow-hidden pb-20 pt-28 sm:pt-36">
-        {/* Animated Mesh Gradient Background */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-          <div className="absolute left-1/4 top-0 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/4 rounded-full bg-primary/20 opacity-50 blur-[120px] animate-blob-1" />
-          <div className="absolute right-0 top-1/4 h-[500px] w-[500px] translate-x-1/3 rounded-full bg-primary-glow/20 opacity-50 blur-[100px] animate-blob-2" />
-          <div
-            className="absolute bottom-0 left-1/2 h-[400px] w-[400px] -translate-x-1/2 translate-y-1/3 rounded-full bg-primary/10 opacity-40 blur-[80px] animate-blob-1"
-            style={{ animationDelay: "2s" }}
-          />
-        </div>
+        <div className="bg-hero-glow pointer-events-none absolute inset-0" aria-hidden />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
             <Reveal>
               <Kicker>{v3.hero.badge}</Kicker>
-              <h1 className="mt-5 text-4xl font-semibold leading-[1.05] text-gradient sm:text-6xl lg:text-[4.25rem]">
+              <h1 className="mt-5 text-4xl font-semibold leading-[1.05] text-foreground sm:text-6xl lg:text-[4.25rem]">
                 {v3.hero.title}
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-silver-dim sm:text-lg">
@@ -113,7 +105,7 @@ function SiteContent() {
                 <button
                   type="button"
                   onClick={() => setLead("order")}
-                  className="group inline-flex items-center gap-2 rounded-full bg-gradient-fire px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[0_20px_50px_-20px_var(--color-primary)] transition-transform duration-200 hover:-translate-y-0.5"
+                  className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-button transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   {v3.hero.order}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
@@ -137,16 +129,16 @@ function SiteContent() {
               </div>
             </Reveal>
 
-            <Reveal delay={120}>
+            <Reveal>
               <div className="relative h-[420px] w-full sm:h-[560px]">
                 <ClientOnly
                   fallback={
-                    <div className="h-full w-full rounded-3xl border border-border bg-card/40" />
+                    <div className="h-full w-full rounded-3xl border border-border bg-card" />
                   }
                 >
                   <Suspense
                     fallback={
-                      <div className="h-full w-full rounded-3xl border border-border bg-card/40" />
+                      <div className="h-full w-full rounded-3xl border border-border bg-card" />
                     }
                   >
                     <HeroScene />
@@ -169,13 +161,13 @@ function SiteContent() {
             {v3.variants.items.map((item, i) => {
               const Icon = variantIcons[i]!;
               return (
-                <Reveal key={item.name} delay={i * 80}>
+                <Reveal key={item.name}>
                   <TiltCard>
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/12 text-primary">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/12 text-gold">
                       <Icon className="h-5 w-5" />
                     </span>
                     <h3 className="mt-5 text-xl font-semibold text-foreground">{item.name}</h3>
-                    <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
                       {item.tag}
                     </p>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -184,7 +176,7 @@ function SiteContent() {
                     <button
                       type="button"
                       onClick={() => setLead("order")}
-                      className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-primary"
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-gold"
                     >
                       {v3.hero.order}
                       <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -198,7 +190,7 @@ function SiteContent() {
       </section>
 
       {/* CORE VALUES */}
-      <section className="border-t border-border/60 bg-portal-bg py-20">
+      <section className="border-t border-border/60 bg-background-alt py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <Kicker>{v3.values.kicker}</Kicker>
@@ -208,9 +200,9 @@ function SiteContent() {
             {v3.values.items.map((item, i) => {
               const Icon = valueIcons[i]!;
               return (
-                <Reveal key={item.name} delay={i * 80}>
+                <Reveal key={item.name}>
                   <TiltCard>
-                    <Icon className="h-6 w-6 text-primary" />
+                    <Icon className="h-6 w-6 text-gold" />
                     <h3 className="mt-5 text-lg font-semibold text-foreground">{item.name}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {item.desc}
@@ -234,9 +226,9 @@ function SiteContent() {
             {t.businesses.items.map((item, i) => {
               const Icon = businessIcons[i]!;
               return (
-                <Reveal key={item} delay={i * 70}>
-                  <div className="group h-full rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/12 text-primary">
+                <Reveal key={item}>
+                  <div className="group h-full rounded-2xl border border-border bg-card p-6 transition-colors hover:border-gold/50">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/12 text-gold">
                       <Icon className="h-5 w-5" />
                     </span>
                     <p className="mt-5 text-lg font-semibold text-foreground">{item}</p>
@@ -249,7 +241,7 @@ function SiteContent() {
       </section>
 
       {/* PROBLEM */}
-      <section className="border-t border-border/60 bg-portal-bg py-20">
+      <section className="border-t border-border/60 bg-background-alt py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <Kicker>{t.problem.kicker}</Kicker>
@@ -259,7 +251,7 @@ function SiteContent() {
             {t.problem.items.map((item, i) => {
               const Icon = problemIcons[i]!;
               return (
-                <Reveal key={item} delay={i * 50}>
+                <Reveal key={item}>
                   <span className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary/40 px-4 py-3 text-sm text-silver-dim">
                     <Icon className="h-4 w-4 text-muted-foreground" />
                     {item}
@@ -268,8 +260,8 @@ function SiteContent() {
               );
             })}
           </div>
-          <Reveal delay={120}>
-            <p className="mt-10 text-sm font-semibold uppercase tracking-[0.28em] text-gradient-fire sm:text-base">
+          <Reveal>
+            <p className="mt-10 text-sm font-semibold uppercase tracking-[0.28em] text-gold sm:text-base">
               {t.problem.bridge}
             </p>
           </Reveal>
@@ -287,9 +279,9 @@ function SiteContent() {
             {t.solution.modules.map((mod, i) => {
               const Icon = moduleIcons[i]!;
               return (
-                <Reveal key={mod.name} delay={i * 60}>
-                  <article className="h-full rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/12 text-primary">
+                <Reveal key={mod.name}>
+                  <article className="h-full rounded-2xl border border-border bg-card p-6 transition-colors hover:border-gold/50">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/12 text-gold">
                       <Icon className="h-5 w-5" />
                     </span>
                     <h3 className="mt-5 text-lg font-semibold text-foreground">{mod.name}</h3>
@@ -303,7 +295,7 @@ function SiteContent() {
       </section>
 
       {/* OFFLINE */}
-      <section id="why" className="border-t border-border/60 bg-portal-bg py-20">
+      <section id="why" className="border-t border-border/60 bg-background-alt py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <Reveal>
@@ -313,9 +305,9 @@ function SiteContent() {
                 {t.offline.body}
               </p>
             </Reveal>
-            <Reveal delay={100}>
+            <Reveal>
               <div className="flex items-center justify-center rounded-3xl border border-border bg-card p-12">
-                <CloudOff className="h-24 w-24 text-primary" strokeWidth={1.1} />
+                <CloudOff className="h-24 w-24 text-gold" strokeWidth={1.1} />
               </div>
             </Reveal>
           </div>
@@ -335,15 +327,15 @@ function SiteContent() {
               <ul className="mt-6 space-y-3">
                 {t.whatsapp.points.map((point) => (
                   <li key={point} className="flex items-center gap-3 text-sm text-foreground">
-                    <Check className="h-4 w-4 text-primary" />
+                    <Check className="h-4 w-4 text-gold" />
                     {point}
                   </li>
                 ))}
               </ul>
             </Reveal>
-            <Reveal delay={100}>
+            <Reveal>
               <div className="flex items-center justify-center rounded-3xl border border-border bg-card p-12">
-                <MessageCircle className="h-24 w-24 text-primary" strokeWidth={1.1} />
+                <MessageCircle className="h-24 w-24 text-gold" strokeWidth={1.1} />
               </div>
             </Reveal>
           </div>
@@ -351,7 +343,7 @@ function SiteContent() {
       </section>
 
       {/* SECURITY */}
-      <section className="border-t border-border/60 bg-portal-bg py-20">
+      <section className="border-t border-border/60 bg-background-alt py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <Kicker>{t.security.kicker}</Kicker>
@@ -361,9 +353,9 @@ function SiteContent() {
             {t.security.items.map((item, i) => {
               const Icon = securityIcons[i]!;
               return (
-                <Reveal key={item} delay={i * 70}>
+                <Reveal key={item}>
                   <div className="h-full rounded-2xl border border-border bg-card p-6">
-                    <Icon className="h-6 w-6 text-primary" />
+                    <Icon className="h-6 w-6 text-gold" />
                     <p className="mt-4 text-sm font-medium text-foreground">{item}</p>
                   </div>
                 </Reveal>
@@ -383,22 +375,22 @@ function SiteContent() {
           </Reveal>
           <div className="mt-8 flex flex-wrap gap-3">
             {t.languages.list.map((item, i) => (
-              <Reveal key={item} delay={i * 50}>
+              <Reveal key={item}>
                 <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground">
-                  <Languages className="h-4 w-4 text-primary" />
+                  <Languages className="h-4 w-4 text-gold" />
                   {item}
                 </span>
               </Reveal>
             ))}
           </div>
-          <Reveal delay={120}>
+          <Reveal>
             <p className="mt-6 text-sm text-muted-foreground">{t.languages.site}</p>
           </Reveal>
         </div>
       </section>
 
       {/* WORKFLOW */}
-      <section className="border-t border-border/60 bg-portal-bg py-20">
+      <section className="border-t border-border/60 bg-background-alt py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <Kicker>{t.workflow.kicker}</Kicker>
@@ -406,9 +398,9 @@ function SiteContent() {
           </Reveal>
           <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {t.workflow.steps.map((step, i) => (
-              <Reveal key={step} delay={i * 45}>
+              <Reveal key={step}>
                 <li className="h-full rounded-2xl border border-border bg-card p-5">
-                  <span className="text-xs font-semibold text-primary">
+                  <span className="text-xs font-semibold text-gold">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <p className="mt-3 text-sm font-medium text-foreground">{step}</p>
@@ -428,9 +420,9 @@ function SiteContent() {
           </Reveal>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {t.benefits.items.map((item, i) => (
-              <Reveal key={item} delay={i * 60}>
+              <Reveal key={item}>
                 <div className="h-full rounded-2xl border border-border bg-card p-6">
-                  <Check className="h-5 w-5 text-primary" />
+                  <Check className="h-5 w-5 text-gold" />
                   <p className="mt-4 text-sm font-medium text-foreground">{item}</p>
                 </div>
               </Reveal>
@@ -440,14 +432,14 @@ function SiteContent() {
       </section>
 
       {/* SHOWCASE */}
-      <section className="border-t border-border/60 bg-portal-bg py-20">
+      <section className="border-t border-border/60 bg-background-alt py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <Kicker>{t.showcase.kicker}</Kicker>
             <SectionTitle>{t.showcase.title}</SectionTitle>
             <p className="mt-5 max-w-xl text-base text-silver-dim">{t.showcase.sub}</p>
           </Reveal>
-          <Reveal delay={100} className="mt-10">
+          <Reveal className="mt-10">
             <AppMockup />
           </Reveal>
         </div>
@@ -457,14 +449,14 @@ function SiteContent() {
       <section id="contact" className="border-t border-border/60 py-24">
         <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
           <Reveal>
-            <h2 className="text-3xl font-semibold leading-tight text-gradient sm:text-5xl">
+            <h2 className="text-3xl font-semibold leading-tight text-foreground sm:text-5xl">
               {t.finalCta.title}
             </h2>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={() => setLead("order")}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-fire px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-[0_20px_50px_-20px_var(--color-primary)] transition-transform duration-200 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-button transition-transform duration-200 hover:-translate-y-0.5"
               >
                 {v3.hero.order}
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
