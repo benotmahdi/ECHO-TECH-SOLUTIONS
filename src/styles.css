@@ -370,6 +370,26 @@ html.theme-switching *::after {
   mask: url("/logo.svg") center / contain no-repeat;
 }
 
+/* The order/demo dialog: the page behind does not scroll; it fades and rises in when opened. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog.lead-dialog[open] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+@starting-style {
+  dialog.lead-dialog[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
