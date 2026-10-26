@@ -148,6 +148,7 @@ export const fr: Dict = {
     open: "Ouverte",
     export: "Exporter",
     search: "Rechercher",
+    items: ["Coupe", "Barbe", "Coupe + barbe", "Shampoing", "Coloration", "Coiffage"],
   },
   finalCta: {
     title: "Prêt à reprendre le contrôle de votre activité ?",

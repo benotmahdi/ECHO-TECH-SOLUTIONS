@@ -11,9 +11,17 @@ import {
   UserSquare2,
   X,
 } from "lucide-react";
+import type { ReactNode } from "react";
 import { useT } from "@/lib/i18n";
+import { Money } from "./Money";
 
 const tabIcons = [LayoutDashboard, ScanBarcode, Users, UserSquare2, Boxes, BarChart3];
+
+// Sample prices of ui.items, in dinars; the cart holds items 0, 1 and 3 and its total adds up.
+const PRICES = [1200, 900, 1800, 600, 2400, 800];
+const CART = [0, 1, 3];
+// The app's default commission rate (its settings: "Commission % (default: 40)").
+const COMMISSION_PERCENT = 40;
 
 function Bar({ value }: { value: number }) {
   return (
@@ -23,19 +31,18 @@ function Bar({ value }: { value: number }) {
   );
 }
 
-function Row({ cells, muted = false }: { cells: string[]; muted?: boolean }) {
+function Row({ cells, muted = false }: { cells: ReactNode[]; muted?: boolean }) {
   return (
     <div className="grid grid-cols-4 gap-2 border-b border-border/60 px-3 py-2 text-[11px] last:border-0">
       {cells.map((cell, i) => (
         <span
           key={i}
-          dir={i === 0 || muted ? undefined : "ltr"}
           className={
             i === 0
               ? "font-medium text-foreground"
               : muted
                 ? "text-muted-foreground"
-                : "text-silver-dim rtl:text-end"
+                : "text-silver-dim tabular-nums"
           }
         >
           {cell}
@@ -54,15 +61,13 @@ export function AppMockup() {
     // Dashboard
     <div key="dash" className="grid gap-3 sm:grid-cols-3">
       {[
-        { label: u.revenue, value: "48 500 DA" },
+        { label: u.revenue, value: <Money amount={48500} /> },
         { label: u.sales, value: "37" },
         { label: u.clients, value: "24" },
       ].map((kpi) => (
         <div key={kpi.label} className="rounded-lg border border-border bg-secondary/40 p-3">
           <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{kpi.label}</p>
-          <p dir="ltr" className="mt-1 text-lg font-semibold text-foreground rtl:text-end">
-            {kpi.value}
-          </p>
+          <p className="mt-1 text-lg font-semibold text-foreground tabular-nums">{kpi.value}</p>
         </div>
       ))}
       <div className="rounded-lg border border-border bg-secondary/40 p-3 sm:col-span-2">
@@ -82,7 +87,7 @@ export function AppMockup() {
           {u.open}
         </p>
         <p className="mt-3 text-[11px] text-muted-foreground">
-          {u.expenses}: <span dir="ltr">3 200 DA</span>
+          {u.expenses}: <Money amount={3200} />
         </p>
       </div>
     </div>,
@@ -98,11 +103,12 @@ export function AppMockup() {
           </span>
         </div>
         <div className="grid grid-cols-3 gap-2">
-          {["1 200", "900", "1 500", "600", "2 400", "800"].map((price, i) => (
-            <div key={i} className="rounded-md border border-border bg-card p-3 text-center">
+          {u.items.map((name, i) => (
+            <div key={name} className="rounded-md border border-border bg-card p-3 text-center">
               <div className="mx-auto h-6 w-6 rounded bg-primary/20" />
-              <p dir="ltr" className="mt-2 text-[11px] font-medium text-foreground">
-                {price} DA
+              <p className="mt-2 truncate text-[11px] text-muted-foreground">{name}</p>
+              <p className="text-[11px] font-medium text-foreground">
+                <Money amount={PRICES[i]!} />
               </p>
             </div>
           ))}
@@ -110,22 +116,22 @@ export function AppMockup() {
       </div>
       <div className="flex flex-col rounded-lg border border-border bg-secondary/40 p-3">
         <div className="flex-1 space-y-2 text-[11px]">
-          {[1, 2, 3].map((i) => (
+          {CART.map((i) => (
             <div
               key={i}
-              className="flex items-center justify-between border-b border-border/60 pb-2"
+              className="flex items-center justify-between gap-2 border-b border-border/60 pb-2"
             >
-              <span className="text-silver-dim">#{i}</span>
-              <span dir="ltr" className="font-medium text-foreground">
-                1 200 DA
+              <span className="truncate text-silver-dim">{u.items[i]}</span>
+              <span className="font-medium text-foreground">
+                <Money amount={PRICES[i]!} />
               </span>
             </div>
           ))}
         </div>
         <div className="mt-3 flex items-center justify-between text-sm">
           <span className="text-muted-foreground">{u.total}</span>
-          <span dir="ltr" className="font-semibold text-foreground">
-            3 600 DA
+          <span className="font-semibold text-foreground">
+            <Money amount={CART.reduce((sum, i) => sum + PRICES[i]!, 0)} />
           </span>
         </div>
         <div className="mt-3 rounded-md bg-gradient-fire py-2 text-center text-xs font-semibold text-primary-foreground">
@@ -140,24 +146,27 @@ export function AppMockup() {
       </div>
       <Row cells={[u.clients, u.visits, u.loyalty, u.total]} muted />
       {[
-        ["Amine", "12", "240", "36 000 DA"],
-        ["Sarah", "8", "160", "22 400 DA"],
-        ["Yacine", "21", "410", "58 900 DA"],
-        ["Nadia", "5", "90", "12 100 DA"],
-      ].map((r) => (
-        <Row key={r[0]} cells={r} />
+        ["Amine", "12", "240", 36000],
+        ["Sarah", "8", "160", 22400],
+        ["Yacine", "21", "410", 58900],
+        ["Nadia", "5", "90", 12100],
+      ].map(([name, visits, points, spent]) => (
+        <Row
+          key={String(name)}
+          cells={[name, visits, points, <Money key="m" amount={Number(spent)} />]}
+        />
       ))}
     </div>,
     // Staff
     <div key="staff" className="grid gap-3 sm:grid-cols-2">
       {[
-        ["Karim", "35%", "18 200 DA"],
-        ["Lina", "30%", "14 750 DA"],
-        ["Sofiane", "25%", "9 400 DA"],
-        ["Imane", "30%", "11 600 DA"],
-      ].map(([name, rate, amount]) => (
+        ["Karim", 45500],
+        ["Lina", 36900],
+        ["Sofiane", 23500],
+        ["Imane", 29000],
+      ].map(([name, services]) => (
         <div
-          key={name}
+          key={String(name)}
           className="flex items-center justify-between rounded-lg border border-border bg-secondary/40 p-3"
         >
           <div className="flex items-center gap-3">
@@ -165,12 +174,12 @@ export function AppMockup() {
             <div>
               <p className="text-xs font-medium text-foreground">{name}</p>
               <p className="text-[10px] text-muted-foreground">
-                {u.commission} <span dir="ltr">{rate}</span>
+                {u.commission} <bdi className="tabular-nums">{COMMISSION_PERCENT}%</bdi>
               </p>
             </div>
           </div>
-          <span dir="ltr" className="text-xs font-semibold text-primary">
-            {amount}
+          <span className="text-xs font-semibold text-primary">
+            <Money amount={(Number(services) * COMMISSION_PERCENT) / 100} />
           </span>
         </div>
       ))}
@@ -179,12 +188,15 @@ export function AppMockup() {
     <div key="inv" className="rounded-lg border border-border bg-secondary/40">
       <Row cells={[u.products, u.stock, u.total, u.lowStock]} muted />
       {[
-        ["Shampoo Pro", "24", "2 400 DA", "—"],
-        ["Wax Matte", "6", "1 800 DA", u.lowStock],
-        ["Beard Oil", "18", "3 600 DA", "—"],
-        ["Nail Polish", "4", "1 200 DA", u.lowStock],
-      ].map((r) => (
-        <Row key={r[0]} cells={r} />
+        ["Shampoo Pro", "24", 2400, "—"],
+        ["Wax Matte", "6", 1800, u.lowStock],
+        ["Beard Oil", "18", 3600, "—"],
+        ["Nail Polish", "4", 1200, u.lowStock],
+      ].map(([name, stock, value, alert]) => (
+        <Row
+          key={String(name)}
+          cells={[name, stock, <Money key="m" amount={Number(value)} />, alert]}
+        />
       ))}
     </div>,
     // Reports
@@ -200,18 +212,16 @@ export function AppMockup() {
       <div className="space-y-2 rounded-lg border border-border bg-secondary/40 p-3 text-[11px]">
         {[
           [u.sales, "132"],
-          [u.expenses, "18 400 DA"],
+          [u.expenses, <Money key="m" amount={18400} />],
           [u.staff, "4"],
           [u.clients, "86"],
         ].map(([k, v]) => (
           <div
-            key={k}
+            key={String(k)}
             className="flex items-center justify-between border-b border-border/60 pb-2 last:border-0"
           >
             <span className="text-muted-foreground">{k}</span>
-            <span dir="ltr" className="font-medium text-foreground">
-              {v}
-            </span>
+            <span className="font-medium text-foreground tabular-nums">{v}</span>
           </div>
         ))}
         <div className="mt-2 inline-block rounded-md border border-border px-3 py-1 text-[11px] text-silver-dim">

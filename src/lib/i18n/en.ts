@@ -143,6 +143,7 @@ export const en = {
     open: "Open",
     export: "Export",
     search: "Search",
+    items: ["Haircut", "Beard", "Haircut & beard", "Shampoo", "Colouring", "Styling"],
   },
   finalCta: {
     title: "Ready to take control of your business?",

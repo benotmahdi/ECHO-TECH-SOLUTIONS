@@ -15,6 +15,13 @@ import { LanguageProvider } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/lang";
 import { resolveLang } from "@/lib/i18n/resolve-lang";
 
+// The two faces the first screen needs, so text does not wait for the stylesheet to find them.
+const FONT_PRELOADS = {
+  en: ["IBMPlexSans-Regular-Latin1.woff2", "IBMPlexSans-SemiBold-Latin1.woff2"],
+  fr: ["IBMPlexSans-Regular-Latin1.woff2", "IBMPlexSans-SemiBold-Latin1.woff2"],
+  ar: ["IBMPlexSansArabic-Regular.woff2", "IBMPlexSansArabic-SemiBold.woff2"],
+} as const;
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-[60svh] items-center justify-center px-4 pt-28">
@@ -88,12 +95,13 @@ export const Route = createRootRoute({
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap",
-        },
+        ...FONT_PRELOADS[match.context.lang].map((file) => ({
+          rel: "preload",
+          href: `/fonts/${file}`,
+          as: "font",
+          type: "font/woff2",
+          crossOrigin: "anonymous" as const,
+        })),
         { rel: "stylesheet", href: appCss },
         { rel: "icon", href: "/logo.png", type: "image/png" },
       ],
