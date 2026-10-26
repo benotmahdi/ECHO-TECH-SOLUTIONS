@@ -34,6 +34,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { TiltCard } from "@/components/site/TiltCard";
 import { useT } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/lang";
+import { pageHead } from "@/lib/seo";
 import { useOpenLead } from "@/lib/lead";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 
@@ -41,19 +42,9 @@ const HeroScene = lazy(() => import("@/components/site/HeroScene"));
 
 export const Route = createFileRoute("/")({
   head: ({ match }) => {
-    const t = dictionaries[match.context.lang];
-    return {
-      meta: [
-        { title: t.seo.title },
-        { name: "description", content: t.seo.description },
-        { property: "og:title", content: t.seo.title },
-        { property: "og:description", content: t.seo.description },
-        { property: "og:type", content: "website" },
-        { property: "og:url", content: "/" },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-      links: [{ rel: "canonical", href: "/" }],
-    };
+    const lang = match.context.lang;
+    const t = dictionaries[lang];
+    return pageHead({ lang, path: "/", title: t.seo.title, description: t.seo.description });
   },
   component: SiteContent,
 });

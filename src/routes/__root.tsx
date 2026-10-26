@@ -3,6 +3,7 @@ import {
   Link,
   createRootRoute,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -11,8 +12,8 @@ import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { LanguageProvider } from "@/lib/i18n";
-import { dictionaries } from "@/lib/i18n/lang";
+import { LanguageProvider, useT } from "@/lib/i18n";
+import { dictionaries, isLang } from "@/lib/i18n/lang";
 import { resolveLang } from "@/lib/i18n/resolve-lang";
 import { THEME_SCRIPT } from "@/lib/theme";
 
@@ -24,55 +25,61 @@ const FONT_PRELOADS = {
 } as const;
 
 function NotFoundComponent() {
+  const t = useT();
+  const n = t.notFound;
   return (
-    <div className="flex min-h-[60svh] items-center justify-center px-4 pt-28">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
-          >
-            Go home
-          </Link>
-        </div>
+    <section className="mx-auto flex min-h-[70svh] max-w-3xl flex-col justify-center px-5 pb-20 pt-32 sm:px-8">
+      <p className="text-7xl font-semibold text-gold tabular-nums sm:text-8xl">404</p>
+      <h1 className="mt-6 text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+        {n.title}
+      </h1>
+      <p className="mt-4 text-lg leading-relaxed text-silver-dim">{n.body}</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link
+          to="/"
+          className="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+        >
+          {n.home}
+        </Link>
+        <Link
+          to="/support"
+          className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+        >
+          {n.help}
+        </Link>
       </div>
-    </div>
+    </section>
   );
 }
 
+// Replaces the whole layout when a page throws, so it reads the language from the router itself.
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const lang = useRouterState({ select: (s) => s.matches[0]?.context?.lang });
+  const e = dictionaries[isLang(lang) ? lang : "en"].error;
 
   return (
-    <div className="flex min-h-svh items-center justify-center bg-background px-4">
+    <div className="flex min-h-svh items-center justify-center bg-background px-5">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <h1 className="text-2xl font-semibold text-foreground">{e.title}</h1>
+        <p className="mt-3 text-base text-silver-dim">{e.body}</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
+            type="button"
             onClick={() => {
-              router.invalidate();
+              void router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+            className="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
           >
-            Try again
+            {e.retry}
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
           >
-            Go home
+            {e.home}
           </a>
         </div>
       </div>
@@ -83,17 +90,19 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 export const Route = createRootRoute({
   // Decided on the server from the saved choice or Accept-Language, so the first paint is right.
   beforeLoad: () => ({ lang: resolveLang() }),
-  head: ({ match }) => {
+  head: ({ match, matches }) => {
     const t = dictionaries[match.context.lang];
+    // Only the root matched: the address is unknown and the 404 page shows.
+    const notFound = matches.length === 1;
     return {
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { title: t.seo.title },
+        { title: notFound ? `${t.notFound.title} | ECHO` : t.seo.title },
         { name: "description", content: t.seo.description },
+        ...(notFound ? [{ name: "robots", content: "noindex" }] : []),
         { property: "og:site_name", content: "ECHO" },
         { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [
         ...FONT_PRELOADS[match.context.lang].map((file) => ({

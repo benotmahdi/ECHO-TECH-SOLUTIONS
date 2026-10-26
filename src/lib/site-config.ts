@@ -1,3 +1,6 @@
+// The site's canonical address (www, https): canonical links, og:url, og:image, sitemap.
+export const SITE_URL = "https://www.echosoft.online";
+
 // Replace with your real WhatsApp business number (international format, digits only).
 export const WHATSAPP_NUMBER = "213666627098";
 

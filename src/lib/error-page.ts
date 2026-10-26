@@ -1,80 +1,37 @@
 /**
- * Render a simple HTML error page for SSR failures.
- * This is displayed when the server encounters an uncaught error.
+ * The page sent when server rendering itself fails (no React, no router, no language). It says the
+ * same thing in the three languages and follows the visitor's light/dark system setting, with the
+ * site's palette (the values of the theme tokens in styles.css).
  */
-export function renderErrorPage(): string {
-  return `
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Error</title>
-      <style>
-        * {
-          margin: 0;
-          padding: 0;
-          box-sizing: border-box;
-        }
-        body {
-          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
-          background-color: #0a0a0a;
-          color: #e5e5e5;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          min-height: 100vh;
-          padding: 20px;
-        }
-        .container {
-          max-width: 600px;
-          text-align: center;
-        }
-        h1 {
-          font-size: 4rem;
-          font-weight: bold;
-          margin-bottom: 1rem;
-          background: linear-gradient(135deg, #d4af37 0%, #e8c547 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-        }
-        h2 {
-          font-size: 1.5rem;
-          font-weight: 600;
-          margin-bottom: 1rem;
-          color: #e5e5e5;
-        }
-        p {
-          font-size: 1rem;
-          color: #a0a0a0;
-          margin-bottom: 2rem;
-          line-height: 1.6;
-        }
-        a {
-          display: inline-block;
-          background: linear-gradient(135deg, #d4af37 0%, #e8c547 100%);
-          color: #1a1a1a;
-          padding: 0.75rem 1.5rem;
-          border-radius: 0.5rem;
-          text-decoration: none;
-          font-weight: 600;
-          transition: transform 0.2s, filter 0.2s;
-        }
-        a:hover {
-          transform: translateY(-2px);
-          filter: brightness(1.1);
-        }
-      </style>
-    </head>
-    <body>
-      <div class="container">
-        <h1>500</h1>
-        <h2>Something went wrong</h2>
-        <p>We encountered an error processing your request. Please try again later or return to the home page.</p>
-        <a href="/">Return Home</a>
-      </div>
-    </body>
-    </html>
-  `;
+export function renderErrorPage(nonce?: string): string {
+  const nonceAttr = nonce ? ` nonce="${nonce}"` : "";
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ECHO</title>
+<style${nonceAttr}>
+:root { color-scheme: dark light; --bg: #161616; --ink: #f0ede8; --soft: #b9b4ac; --fill: #c8a84b; --on-fill: #15110a; }
+@media (prefers-color-scheme: light) { :root { --bg: #f6f2ea; --ink: #1d1a15; --soft: #4a443a; --on-fill: #1d1a15; } }
+* { margin: 0; box-sizing: border-box; }
+body { min-height: 100svh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+main { max-width: 34rem; display: grid; gap: 28px; text-align: center; }
+h1 { font-size: 1.5rem; } p { margin-top: 6px; color: var(--soft); line-height: 1.6; }
+a { justify-self: center; background: var(--fill); color: var(--on-fill); padding: 12px 24px; border-radius: 999px;
+  font-weight: 600; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+<section><h1>Something went wrong</h1><p>Please try again in a moment, or go back to the home page.</p></section>
+<section lang="fr"><h1>Une erreur est survenue</h1><p>Réessayez dans un instant, ou revenez à l'accueil.</p></section>
+<section lang="ar" dir="rtl"><h1>حدث خطأ</h1><p>حاول مرة أخرى بعد قليل، أو عد إلى الصفحة الرئيسية.</p></section>
+<a href="/">ECHO</a>
+</main>
+</body>
+</html>`;
 }

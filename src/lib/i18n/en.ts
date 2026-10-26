@@ -255,6 +255,18 @@ export const en = {
       },
     ],
   },
+  notFound: {
+    title: "Page not found",
+    body: "This page does not exist, or it has moved.",
+    home: "Back to the home page",
+    help: "Get help",
+  },
+  error: {
+    title: "This page did not load",
+    body: "Something went wrong on our side. Try again, or go back to the home page.",
+    retry: "Try again",
+    home: "Home page",
+  },
   footer: {
     tagline: "Offline-first management software for barbershops, salons, nail studios and spas.",
     rights: "All rights reserved.",

@@ -4,20 +4,19 @@ import { SupportForm } from "@/components/site/SupportForm";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { useT } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/lang";
+import { pageHead } from "@/lib/seo";
 
 // The ECHO app's Support button opens https://www.echosoft.online/support: keep this path.
 export const Route = createFileRoute("/support")({
   head: ({ match }) => {
-    const t = dictionaries[match.context.lang];
-    const title = `${t.support.title} | ECHO`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: t.support.description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: t.support.description },
-      ],
-    };
+    const lang = match.context.lang;
+    const t = dictionaries[lang];
+    return pageHead({
+      lang,
+      path: "/support",
+      title: `${t.support.title} | ECHO`,
+      description: t.support.description,
+    });
   },
   component: SupportPage,
 });

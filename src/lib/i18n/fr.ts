@@ -262,6 +262,18 @@ export const fr: Dict = {
       },
     ],
   },
+  notFound: {
+    title: "Page introuvable",
+    body: "Cette page n'existe pas, ou elle a été déplacée.",
+    home: "Retour à l'accueil",
+    help: "Obtenir de l'aide",
+  },
+  error: {
+    title: "Cette page ne s'est pas chargée",
+    body: "Un problème est survenu de notre côté. Réessayez, ou revenez à l'accueil.",
+    retry: "Réessayer",
+    home: "Accueil",
+  },
   footer: {
     tagline:
       "Logiciel de gestion hors ligne pour salons de coiffure, instituts de beauté, ongleries et spas.",

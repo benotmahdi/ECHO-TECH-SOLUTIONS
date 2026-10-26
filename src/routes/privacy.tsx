@@ -2,20 +2,19 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/lang";
+import { pageHead } from "@/lib/seo";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 
 export const Route = createFileRoute("/privacy")({
   head: ({ match }) => {
-    const t = dictionaries[match.context.lang];
-    const title = `${t.privacy.title} | ECHO`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: t.privacy.description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: t.privacy.description },
-      ],
-    };
+    const lang = match.context.lang;
+    const t = dictionaries[lang];
+    return pageHead({
+      lang,
+      path: "/privacy",
+      title: `${t.privacy.title} | ECHO`,
+      description: t.privacy.description,
+    });
   },
   component: PrivacyPage,
 });
