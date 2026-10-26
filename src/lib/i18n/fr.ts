@@ -46,12 +46,24 @@ export const fr: Dict = {
     kicker: "Avec ECHO",
     title: "Tout ce dont votre entreprise a besoin. Au même endroit.",
     modules: [
-      { name: "Caisse", desc: "Encaissement rapide, services, produits, paiements, lecteur de codes-barres, cartes cadeaux." },
+      {
+        name: "Caisse",
+        desc: "Encaissement rapide, services, produits, paiements, lecteur de codes-barres, cartes cadeaux.",
+      },
       { name: "Équipe", desc: "Profils des employés, commissions, avances, gestion des congés." },
-      { name: "Clients", desc: "Profils clients, fidélité, historique des visites, dépenses et dettes." },
+      {
+        name: "Clients",
+        desc: "Profils clients, fidélité, historique des visites, dépenses et dettes.",
+      },
       { name: "Stock", desc: "Produits, prix, quantités, catégories et codes-barres." },
-      { name: "Gestion financière", desc: "Sessions de caisse, fond de caisse, clôture, dépenses et rapports de fin de journée." },
-      { name: "Analyses", desc: "Chiffre d'affaires, services, performances des employés et tableaux de bord." },
+      {
+        name: "Gestion financière",
+        desc: "Sessions de caisse, fond de caisse, clôture, dépenses et rapports de fin de journée.",
+      },
+      {
+        name: "Analyses",
+        desc: "Chiffre d'affaires, services, performances des employés et tableaux de bord.",
+      },
     ],
   },
   offline: {
@@ -142,7 +154,8 @@ export const fr: Dict = {
     whatsapp: "Discuter sur WhatsApp",
   },
   footer: {
-    tagline: "Logiciel de gestion hors ligne pour salons de coiffure, instituts de beauté, ongleries et spas.",
+    tagline:
+      "Logiciel de gestion hors ligne pour salons de coiffure, instituts de beauté, ongleries et spas.",
     rights: "Tous droits réservés.",
   },
   v3: {
@@ -157,18 +170,39 @@ export const fr: Dict = {
       kicker: "Trois variantes",
       title: "Un moteur. Trois configurations signature.",
       items: [
-        { name: "BarberOS", tag: "Pour les barbershops", desc: "Dégradés, taille de barbe, file d'attente et commissions par fauteuil." },
-        { name: "SalonOS", tag: "Pour les salons de coiffure et beauté", desc: "Coloration, brushing, fiches de soin et vente de produits." },
-        { name: "SpaOS", tag: "Pour les spas haut de gamme", desc: "Massages, soins du visage, planning des cabines et abonnements." },
+        {
+          name: "BarberOS",
+          tag: "Pour les barbershops",
+          desc: "Dégradés, taille de barbe, file d'attente et commissions par fauteuil.",
+        },
+        {
+          name: "SalonOS",
+          tag: "Pour les salons de coiffure et beauté",
+          desc: "Coloration, brushing, fiches de soin et vente de produits.",
+        },
+        {
+          name: "SpaOS",
+          tag: "Pour les spas haut de gamme",
+          desc: "Massages, soins du visage, planning des cabines et abonnements.",
+        },
       ],
     },
     values: {
       kicker: "L'ADN ECHO",
       title: "Conçu pour ne jamais vous lâcher.",
       items: [
-        { name: "Hors ligne d'abord", desc: "Jamais d'arrêt. Résistant aux coupures de courant, chaque vente est protégée." },
-        { name: "Zéro abonnement", desc: "Votre logiciel vous appartient. Licence à vie disponible, sans loyer mensuel." },
-        { name: "Synchronisation totale", desc: "Personnel, clients, stock et matériel dans un seul système." },
+        {
+          name: "Hors ligne d'abord",
+          desc: "Jamais d'arrêt. Résistant aux coupures de courant, chaque vente est protégée.",
+        },
+        {
+          name: "Zéro abonnement",
+          desc: "Votre logiciel vous appartient. Licence à vie disponible, sans loyer mensuel.",
+        },
+        {
+          name: "Synchronisation totale",
+          desc: "Personnel, clients, stock et matériel dans un seul système.",
+        },
       ],
     },
     order: {

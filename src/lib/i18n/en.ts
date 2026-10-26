@@ -44,11 +44,20 @@ export const en = {
     kicker: "With ECHO",
     title: "Everything your business needs. In one place.",
     modules: [
-      { name: "POS", desc: "Fast checkout, services, products, payments, barcode scanner, gift cards." },
+      {
+        name: "POS",
+        desc: "Fast checkout, services, products, payments, barcode scanner, gift cards.",
+      },
       { name: "Staff", desc: "Staff profiles, commissions, cash advances, vacation tracking." },
-      { name: "Clients", desc: "Client profiles, loyalty points, visit history, spending and debt tracking." },
+      {
+        name: "Clients",
+        desc: "Client profiles, loyalty points, visit history, spending and debt tracking.",
+      },
       { name: "Inventory", desc: "Products, prices, stock quantities, categories and barcodes." },
-      { name: "Financial Management", desc: "Cash sessions, opening cash, closing cash, expenses and end-of-day reporting." },
+      {
+        name: "Financial Management",
+        desc: "Cash sessions, opening cash, closing cash, expenses and end-of-day reporting.",
+      },
       { name: "Analytics", desc: "Revenue, services, staff metrics and business dashboards." },
     ],
   },
@@ -155,18 +164,39 @@ export const en = {
       kicker: "Three variants",
       title: "One engine. Three signature setups.",
       items: [
-        { name: "BarberOS", tag: "For Barbershops", desc: "Fades, beard trims, walk-in queue and per-chair commissions." },
-        { name: "SalonOS", tag: "For Hair & Beauty Salons", desc: "Colouring, blowouts, treatment cards and product retail." },
-        { name: "SpaOS", tag: "For Premium Spas", desc: "Massages, facials, cabin planning and package memberships." },
+        {
+          name: "BarberOS",
+          tag: "For Barbershops",
+          desc: "Fades, beard trims, walk-in queue and per-chair commissions.",
+        },
+        {
+          name: "SalonOS",
+          tag: "For Hair & Beauty Salons",
+          desc: "Colouring, blowouts, treatment cards and product retail.",
+        },
+        {
+          name: "SpaOS",
+          tag: "For Premium Spas",
+          desc: "Massages, facials, cabin planning and package memberships.",
+        },
       ],
     },
     values: {
       kicker: "ECHO DNA",
       title: "Engineered to never let you down.",
       items: [
-        { name: "Offline-First", desc: "Never goes down. Power-cut safe storage keeps every sale intact." },
-        { name: "Zero Subscriptions", desc: "Own your software. Lifetime license available, no monthly rent." },
-        { name: "Total Synchronization", desc: "Staff, CRM, inventory and hardware working as one system." },
+        {
+          name: "Offline-First",
+          desc: "Never goes down. Power-cut safe storage keeps every sale intact.",
+        },
+        {
+          name: "Zero Subscriptions",
+          desc: "Own your software. Lifetime license available, no monthly rent.",
+        },
+        {
+          name: "Total Synchronization",
+          desc: "Staff, CRM, inventory and hardware working as one system.",
+        },
       ],
     },
     order: {

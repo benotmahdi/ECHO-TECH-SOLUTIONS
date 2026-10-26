@@ -28,7 +28,9 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "border-b border-border/70 bg-background/85 backdrop-blur-xl" : "border-b border-transparent"
+        scrolled
+          ? "border-b border-border/70 bg-background/85 backdrop-blur-xl"
+          : "border-b border-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">

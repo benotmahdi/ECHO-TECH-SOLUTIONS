@@ -112,7 +112,10 @@ function SiteContent() {
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
           <div className="absolute left-1/4 top-0 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/4 rounded-full bg-primary/20 opacity-50 blur-[120px] animate-blob-1" />
           <div className="absolute right-0 top-1/4 h-[500px] w-[500px] translate-x-1/3 rounded-full bg-primary-glow/20 opacity-50 blur-[100px] animate-blob-2" />
-          <div className="absolute bottom-0 left-1/2 h-[400px] w-[400px] -translate-x-1/2 translate-y-1/3 rounded-full bg-primary/10 opacity-40 blur-[80px] animate-blob-1" style={{ animationDelay: '2s' }} />
+          <div
+            className="absolute bottom-0 left-1/2 h-[400px] w-[400px] -translate-x-1/2 translate-y-1/3 rounded-full bg-primary/10 opacity-40 blur-[80px] animate-blob-1"
+            style={{ animationDelay: "2s" }}
+          />
         </div>
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
@@ -121,7 +124,9 @@ function SiteContent() {
               <h1 className="mt-5 text-4xl font-semibold leading-[1.05] text-gradient sm:text-6xl lg:text-[4.25rem]">
                 {v3.hero.title}
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-silver-dim sm:text-lg">{v3.hero.sub}</p>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-silver-dim sm:text-lg">
+                {v3.hero.sub}
+              </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
@@ -152,8 +157,16 @@ function SiteContent() {
 
             <Reveal delay={120}>
               <div className="relative h-[420px] w-full sm:h-[560px]">
-                <ClientOnly fallback={<div className="h-full w-full rounded-3xl border border-border bg-card/40" />}>
-                  <Suspense fallback={<div className="h-full w-full rounded-3xl border border-border bg-card/40" />}>
+                <ClientOnly
+                  fallback={
+                    <div className="h-full w-full rounded-3xl border border-border bg-card/40" />
+                  }
+                >
+                  <Suspense
+                    fallback={
+                      <div className="h-full w-full rounded-3xl border border-border bg-card/40" />
+                    }
+                  >
                     <HeroScene />
                   </Suspense>
                 </ClientOnly>
@@ -180,8 +193,12 @@ function SiteContent() {
                       <Icon className="h-5 w-5" />
                     </span>
                     <h3 className="mt-5 text-xl font-semibold text-foreground">{item.name}</h3>
-                    <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary">{item.tag}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                      {item.tag}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {item.desc}
+                    </p>
                     <button
                       type="button"
                       onClick={() => setLead("order")}
@@ -213,7 +230,9 @@ function SiteContent() {
                   <TiltCard>
                     <Icon className="h-6 w-6 text-primary" />
                     <h3 className="mt-5 text-lg font-semibold text-foreground">{item.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {item.desc}
+                    </p>
                   </TiltCard>
                 </Reveal>
               );
@@ -308,7 +327,9 @@ function SiteContent() {
             <Reveal>
               <Kicker>{t.offline.kicker}</Kicker>
               <SectionTitle>{t.offline.title}</SectionTitle>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-silver-dim">{t.offline.body}</p>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-silver-dim">
+                {t.offline.body}
+              </p>
             </Reveal>
             <Reveal delay={100}>
               <div className="flex items-center justify-center rounded-3xl border border-border bg-card p-12">
@@ -326,7 +347,9 @@ function SiteContent() {
             <Reveal>
               <Kicker>{t.whatsapp.kicker}</Kicker>
               <SectionTitle>{t.whatsapp.title}</SectionTitle>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-silver-dim">{t.whatsapp.body}</p>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-silver-dim">
+                {t.whatsapp.body}
+              </p>
               <ul className="mt-6 space-y-3">
                 {t.whatsapp.points.map((point) => (
                   <li key={point} className="flex items-center gap-3 text-sm text-foreground">
@@ -403,7 +426,9 @@ function SiteContent() {
             {t.workflow.steps.map((step, i) => (
               <Reveal key={step} delay={i * 45}>
                 <li className="h-full rounded-2xl border border-border bg-card p-5">
-                  <span className="text-xs font-semibold text-primary">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="text-xs font-semibold text-primary">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <p className="mt-3 text-sm font-medium text-foreground">{step}</p>
                 </li>
               </Reveal>
@@ -450,7 +475,9 @@ function SiteContent() {
       <section id="contact" className="border-t border-border/60 py-24">
         <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
           <Reveal>
-            <h2 className="text-3xl font-semibold leading-tight text-gradient sm:text-5xl">{t.finalCta.title}</h2>
+            <h2 className="text-3xl font-semibold leading-tight text-gradient sm:text-5xl">
+              {t.finalCta.title}
+            </h2>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
@@ -490,11 +517,21 @@ function SiteContent() {
           </div>
           <div className="flex flex-col gap-4">
             <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-silver-dim">
-              <a href="#home" className="transition-colors hover:text-foreground">{t.nav.home}</a>
-              <a href="#features" className="transition-colors hover:text-foreground">{t.nav.features}</a>
-              <a href="#businesses" className="transition-colors hover:text-foreground">{t.nav.businesses}</a>
-              <a href="#why" className="transition-colors hover:text-foreground">{t.nav.why}</a>
-              <a href="#contact" className="transition-colors hover:text-foreground">{t.nav.contact}</a>
+              <a href="#home" className="transition-colors hover:text-foreground">
+                {t.nav.home}
+              </a>
+              <a href="#features" className="transition-colors hover:text-foreground">
+                {t.nav.features}
+              </a>
+              <a href="#businesses" className="transition-colors hover:text-foreground">
+                {t.nav.businesses}
+              </a>
+              <a href="#why" className="transition-colors hover:text-foreground">
+                {t.nav.why}
+              </a>
+              <a href="#contact" className="transition-colors hover:text-foreground">
+                {t.nav.contact}
+              </a>
             </nav>
             <LanguageSwitcher className="self-start" />
           </div>

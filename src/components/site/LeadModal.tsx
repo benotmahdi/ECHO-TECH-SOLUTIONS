@@ -60,7 +60,9 @@ export function LeadModal({ kind, onClose }: { kind: LeadKind; onClose: () => vo
       // Paste your Formspree form endpoint in src/lib/site-config.ts (FORMSPREE_ENDPOINT).
       if (!FORMSPREE_ENDPOINT) {
         window.open(
-          whatsappLink(`${copy.title} — ${payload.email} / ${payload.phone}${payload.shop ? ` / ${payload.shop} (${payload.setup})` : ""}`),
+          whatsappLink(
+            `${copy.title} — ${payload.email} / ${payload.phone}${payload.shop ? ` / ${payload.shop} (${payload.setup})` : ""}`,
+          ),
           "_blank",
           "noopener",
         );
@@ -134,41 +136,55 @@ export function LeadModal({ kind, onClose }: { kind: LeadKind; onClose: () => vo
               <div className="mt-6 space-y-4">
                 {isOrder ? (
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-[0.16em] text-silver-dim">{v3.order.shop}</label>
+                    <label className="text-xs font-semibold uppercase tracking-[0.16em] text-silver-dim">
+                      {v3.order.shop}
+                    </label>
                     <input
                       className={field}
                       value={values.shop}
                       onChange={(e) => setValues((v) => ({ ...v, shop: e.target.value }))}
                     />
-                    {errors.shop ? <p className="mt-1.5 text-xs text-destructive">{errors.shop}</p> : null}
+                    {errors.shop ? (
+                      <p className="mt-1.5 text-xs text-destructive">{errors.shop}</p>
+                    ) : null}
                   </div>
                 ) : null}
 
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-[0.16em] text-silver-dim">{copy.email}</label>
+                  <label className="text-xs font-semibold uppercase tracking-[0.16em] text-silver-dim">
+                    {copy.email}
+                  </label>
                   <input
                     type="email"
                     className={field}
                     value={values.email}
                     onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
                   />
-                  {errors.email ? <p className="mt-1.5 text-xs text-destructive">{errors.email}</p> : null}
+                  {errors.email ? (
+                    <p className="mt-1.5 text-xs text-destructive">{errors.email}</p>
+                  ) : null}
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-[0.16em] text-silver-dim">{copy.phone}</label>
+                  <label className="text-xs font-semibold uppercase tracking-[0.16em] text-silver-dim">
+                    {copy.phone}
+                  </label>
                   <input
                     type="tel"
                     className={field}
                     value={values.phone}
                     onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
                   />
-                  {errors.phone ? <p className="mt-1.5 text-xs text-destructive">{errors.phone}</p> : null}
+                  {errors.phone ? (
+                    <p className="mt-1.5 text-xs text-destructive">{errors.phone}</p>
+                  ) : null}
                 </div>
 
                 {isOrder ? (
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-[0.16em] text-silver-dim">{v3.order.os}</label>
+                    <label className="text-xs font-semibold uppercase tracking-[0.16em] text-silver-dim">
+                      {v3.order.os}
+                    </label>
                     <div className="mt-2 grid grid-cols-3 gap-2">
                       {["BarberOS", "SalonOS", "SpaOS"].map((option) => (
                         <button
@@ -189,7 +205,9 @@ export function LeadModal({ kind, onClose }: { kind: LeadKind; onClose: () => vo
                 ) : null}
               </div>
 
-              {status === "error" ? <p className="mt-4 text-xs text-destructive">{v3.form.error}</p> : null}
+              {status === "error" ? (
+                <p className="mt-4 text-xs text-destructive">{v3.form.error}</p>
+              ) : null}
 
               <button
                 type="submit"

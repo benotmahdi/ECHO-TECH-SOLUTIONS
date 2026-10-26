@@ -30,7 +30,13 @@ function Row({ cells, muted = false }: { cells: string[]; muted?: boolean }) {
         <span
           key={i}
           dir={i === 0 || muted ? undefined : "ltr"}
-          className={i === 0 ? "font-medium text-foreground" : muted ? "text-muted-foreground" : "text-silver-dim rtl:text-end"}
+          className={
+            i === 0
+              ? "font-medium text-foreground"
+              : muted
+                ? "text-muted-foreground"
+                : "text-silver-dim rtl:text-end"
+          }
         >
           {cell}
         </span>
@@ -54,7 +60,9 @@ export function AppMockup() {
       ].map((kpi) => (
         <div key={kpi.label} className="rounded-lg border border-border bg-secondary/40 p-3">
           <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{kpi.label}</p>
-          <p dir="ltr" className="mt-1 text-lg font-semibold text-foreground rtl:text-end">{kpi.value}</p>
+          <p dir="ltr" className="mt-1 text-lg font-semibold text-foreground rtl:text-end">
+            {kpi.value}
+          </p>
         </div>
       ))}
       <div className="rounded-lg border border-border bg-secondary/40 p-3 sm:col-span-2">
@@ -66,7 +74,9 @@ export function AppMockup() {
         </div>
       </div>
       <div className="rounded-lg border border-border bg-secondary/40 p-3">
-        <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{u.cashSession}</p>
+        <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+          {u.cashSession}
+        </p>
         <p className="mt-2 inline-flex items-center gap-2 text-xs text-foreground">
           <span className="h-2 w-2 rounded-full bg-primary" />
           {u.open}
@@ -80,14 +90,20 @@ export function AppMockup() {
     <div key="pos" className="grid gap-3 md:grid-cols-[1.4fr_1fr]">
       <div className="rounded-lg border border-border bg-secondary/40 p-3">
         <div className="mb-3 flex gap-2 text-[11px]">
-          <span className="rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground">{u.services}</span>
-          <span className="rounded-full border border-border px-3 py-1 text-muted-foreground">{u.products}</span>
+          <span className="rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground">
+            {u.services}
+          </span>
+          <span className="rounded-full border border-border px-3 py-1 text-muted-foreground">
+            {u.products}
+          </span>
         </div>
         <div className="grid grid-cols-3 gap-2">
           {["1 200", "900", "1 500", "600", "2 400", "800"].map((price, i) => (
             <div key={i} className="rounded-md border border-border bg-card p-3 text-center">
               <div className="mx-auto h-6 w-6 rounded bg-primary/20" />
-              <p dir="ltr" className="mt-2 text-[11px] font-medium text-foreground">{price} DA</p>
+              <p dir="ltr" className="mt-2 text-[11px] font-medium text-foreground">
+                {price} DA
+              </p>
             </div>
           ))}
         </div>
@@ -95,15 +111,22 @@ export function AppMockup() {
       <div className="flex flex-col rounded-lg border border-border bg-secondary/40 p-3">
         <div className="flex-1 space-y-2 text-[11px]">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="flex items-center justify-between border-b border-border/60 pb-2">
+            <div
+              key={i}
+              className="flex items-center justify-between border-b border-border/60 pb-2"
+            >
               <span className="text-silver-dim">#{i}</span>
-              <span dir="ltr" className="font-medium text-foreground">1 200 DA</span>
+              <span dir="ltr" className="font-medium text-foreground">
+                1 200 DA
+              </span>
             </div>
           ))}
         </div>
         <div className="mt-3 flex items-center justify-between text-sm">
           <span className="text-muted-foreground">{u.total}</span>
-          <span dir="ltr" className="font-semibold text-foreground">3 600 DA</span>
+          <span dir="ltr" className="font-semibold text-foreground">
+            3 600 DA
+          </span>
         </div>
         <div className="mt-3 rounded-md bg-gradient-fire py-2 text-center text-xs font-semibold text-primary-foreground">
           {u.checkout}
@@ -133,7 +156,10 @@ export function AppMockup() {
         ["Sofiane", "25%", "9 400 DA"],
         ["Imane", "30%", "11 600 DA"],
       ].map(([name, rate, amount]) => (
-        <div key={name} className="flex items-center justify-between rounded-lg border border-border bg-secondary/40 p-3">
+        <div
+          key={name}
+          className="flex items-center justify-between rounded-lg border border-border bg-secondary/40 p-3"
+        >
           <div className="flex items-center gap-3">
             <div className="h-8 w-8 rounded-full bg-primary/20" />
             <div>
@@ -143,7 +169,9 @@ export function AppMockup() {
               </p>
             </div>
           </div>
-          <span dir="ltr" className="text-xs font-semibold text-primary">{amount}</span>
+          <span dir="ltr" className="text-xs font-semibold text-primary">
+            {amount}
+          </span>
         </div>
       ))}
     </div>,
@@ -176,9 +204,14 @@ export function AppMockup() {
           [u.staff, "4"],
           [u.clients, "86"],
         ].map(([k, v]) => (
-          <div key={k} className="flex items-center justify-between border-b border-border/60 pb-2 last:border-0">
+          <div
+            key={k}
+            className="flex items-center justify-between border-b border-border/60 pb-2 last:border-0"
+          >
             <span className="text-muted-foreground">{k}</span>
-            <span dir="ltr" className="font-medium text-foreground">{v}</span>
+            <span dir="ltr" className="font-medium text-foreground">
+              {v}
+            </span>
           </div>
         ))}
         <div className="mt-2 inline-block rounded-md border border-border px-3 py-1 text-[11px] text-silver-dim">
@@ -192,7 +225,9 @@ export function AppMockup() {
     <div className="overflow-hidden rounded-xl border border-border bg-card shadow-soft">
       {/* Windows-style title bar */}
       <div className="flex items-center justify-between border-b border-border bg-secondary/70 px-3 py-2">
-        <span className="text-[11px] font-medium text-silver-dim">ECHO — {t.showcase.tabs[tab]}</span>
+        <span className="text-[11px] font-medium text-silver-dim">
+          ECHO — {t.showcase.tabs[tab]}
+        </span>
         <div className="flex items-center gap-3 text-muted-foreground">
           <Minus className="h-3 w-3" />
           <Square className="h-2.5 w-2.5" />
@@ -210,7 +245,9 @@ export function AppMockup() {
                 type="button"
                 onClick={() => setTab(i)}
                 className={`flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-start text-[11px] font-medium transition-colors ${
-                  tab === i ? "bg-primary/15 text-primary" : "text-muted-foreground hover:text-foreground"
+                  tab === i
+                    ? "bg-primary/15 text-primary"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
