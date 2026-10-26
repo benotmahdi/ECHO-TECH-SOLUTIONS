@@ -130,7 +130,7 @@ export const en = {
     services: "Services",
     products: "Products",
     total: "Total",
-    checkout: "Checkout",
+    checkout: "Cash",
     stock: "Stock",
     lowStock: "Low stock",
     commission: "Commission",

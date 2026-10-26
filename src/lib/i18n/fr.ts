@@ -135,7 +135,7 @@ export const fr: Dict = {
     services: "Services",
     products: "Produits",
     total: "Total",
-    checkout: "Encaisser",
+    checkout: "Espèces",
     stock: "Stock",
     lowStock: "Stock faible",
     commission: "Commission",
