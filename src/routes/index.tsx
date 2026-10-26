@@ -1,5 +1,4 @@
-import { createFileRoute, ClientOnly } from "@tanstack/react-router";
-import { Suspense, lazy } from "react";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
   BarChart3,
@@ -38,7 +37,7 @@ import { pageHead } from "@/lib/seo";
 import { useOpenLead } from "@/lib/lead";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 
-const HeroScene = lazy(() => import("@/components/site/HeroScene"));
+import { HeroVisual } from "@/components/site/HeroVisual";
 
 export const Route = createFileRoute("/")({
   head: ({ match }) => {
@@ -119,21 +118,7 @@ function SiteContent() {
             </Reveal>
 
             <Reveal>
-              <div className="relative h-[420px] w-full sm:h-[560px]">
-                <ClientOnly
-                  fallback={
-                    <div className="h-full w-full rounded-3xl border border-border bg-card" />
-                  }
-                >
-                  <Suspense
-                    fallback={
-                      <div className="h-full w-full rounded-3xl border border-border bg-card" />
-                    }
-                  >
-                    <HeroScene />
-                  </Suspense>
-                </ClientOnly>
-              </div>
+              <HeroVisual />
             </Reveal>
           </div>
         </div>

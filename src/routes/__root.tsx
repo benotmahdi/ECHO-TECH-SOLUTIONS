@@ -113,7 +113,9 @@ export const Route = createRootRoute({
           crossOrigin: "anonymous" as const,
         })),
         { rel: "stylesheet", href: appCss },
-        { rel: "icon", href: "/logo.png", type: "image/png" },
+        { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+        { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       ],
     };
   },
