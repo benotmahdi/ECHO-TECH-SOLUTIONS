@@ -15,6 +15,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { LanguageProvider, useT } from "@/lib/i18n";
 import { dictionaries, isLang } from "@/lib/i18n/lang";
 import { resolveLang } from "@/lib/i18n/resolve-lang";
+import { OFFER_META_NAME, resolveMarketOffer } from "@/lib/market";
 import { THEME_SCRIPT } from "@/lib/theme";
 
 // The two faces the first screen needs, so text does not wait for the stylesheet to find them.
@@ -28,12 +29,10 @@ function NotFoundComponent() {
   const t = useT();
   const n = t.notFound;
   return (
-    <section className="mx-auto flex min-h-[70svh] max-w-3xl flex-col justify-center px-5 pb-20 pt-32 sm:px-8">
+    <section className="mx-auto flex min-h-[70svh] w-full max-w-[1440px] flex-col justify-center px-5 pb-20 pt-32 sm:px-8">
       <p className="text-7xl font-semibold text-gold tabular-nums sm:text-8xl">404</p>
-      <h1 className="mt-6 text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
-        {n.title}
-      </h1>
-      <p className="mt-4 text-lg leading-relaxed text-silver-dim">{n.body}</p>
+      <h1 className="type-head mt-6 font-semibold text-foreground">{n.title}</h1>
+      <p className="type-lead mt-4 max-w-xl text-silver-dim">{n.body}</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           to="/"
@@ -43,7 +42,7 @@ function NotFoundComponent() {
         </Link>
         <Link
           to="/support"
-          className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+          className="inline-flex items-center rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-card"
         >
           {n.help}
         </Link>
@@ -77,7 +76,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           </button>
           <a
             href="/"
-            className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+            className="inline-flex items-center rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-card"
           >
             {e.home}
           </a>
@@ -88,16 +87,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRoute({
-  // Decided on the server from the saved choice or Accept-Language, so the first paint is right.
-  beforeLoad: () => ({ lang: resolveLang() }),
+  beforeLoad: () => ({ lang: resolveLang(), offer: resolveMarketOffer() }),
   head: ({ match, matches }) => {
     const t = dictionaries[match.context.lang];
-    // Only the root matched: the address is unknown and the 404 page shows.
     const notFound = matches.length === 1;
     return {
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: OFFER_META_NAME, content: JSON.stringify(match.context.offer) },
         { title: notFound ? `${t.notFound.title} | ECHO` : t.seo.title },
         { name: "description", content: t.seo.description },
         ...(notFound ? [{ name: "robots", content: "noindex" }] : []),
@@ -128,7 +126,6 @@ export const Route = createRootRoute({
 function RootShell({ children }: { children: ReactNode }) {
   const { lang } = Route.useRouteContext();
   return (
-    // data-theme and the theme-color meta are set by THEME_SCRIPT before React hydrates.
     <html lang={lang} dir={dictionaries[lang].dir} suppressHydrationWarning>
       <head>
         <HeadContent />

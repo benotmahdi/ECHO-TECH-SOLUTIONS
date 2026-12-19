@@ -2,49 +2,51 @@ import { Link } from "@tanstack/react-router";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useT } from "@/lib/i18n";
+import { COMPANY_INFO } from "@/lib/site-config";
 
 export function Footer() {
   const t = useT();
   const links = [
-    { hash: "home", label: t.nav.home },
     { hash: "features", label: t.nav.features },
-    { hash: "businesses", label: t.nav.businesses },
-    { hash: "why", label: t.nav.why },
-    { hash: "contact", label: t.nav.contact },
+    { hash: "setups", label: t.nav.setups },
+    { hash: "pricing", label: t.nav.pricing },
   ];
 
   return (
-    <footer className="border-t border-border/60 py-12">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-start md:justify-between">
-        <div className="max-w-sm">
+    <footer className="bg-background-alt py-14">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-start md:justify-between">
+        <div className="max-w-md">
           <Logo className="h-10" />
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.footer.tagline}</p>
+          <p className="type-small mt-4 text-silver-dim">{t.footer.tagline}</p>
         </div>
         <div className="flex flex-col gap-4">
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-silver-dim">
+          <nav className="flex flex-wrap gap-x-7 gap-y-2 text-sm text-foreground">
             {links.map((link) => (
               <Link
                 key={link.hash}
                 to="/"
                 hash={link.hash}
-                className="transition-colors hover:text-foreground"
+                className="transition-colors hover:text-gold"
               >
                 {link.label}
               </Link>
             ))}
-            <Link to="/support" className="transition-colors hover:text-foreground">
+            <Link to="/support" className="transition-colors hover:text-gold">
               {t.nav.support}
             </Link>
-            <Link to="/privacy" className="transition-colors hover:text-foreground">
+            <Link to="/privacy" className="transition-colors hover:text-gold">
               {t.nav.privacy}
             </Link>
           </nav>
           <LanguageSwitcher className="self-start" />
         </div>
       </div>
-      <p className="mx-auto mt-10 max-w-7xl px-5 text-xs text-muted-foreground sm:px-8">
-        © {new Date().getFullYear()} ECHO. {t.footer.rights}
-      </p>
+      <div className="mx-auto mt-10 flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 text-sm text-muted-foreground sm:px-8">
+        <p>
+          © {new Date().getFullYear()} {COMPANY_INFO.name}. {t.footer.rights}
+        </p>
+        <p>{COMPANY_INFO.brandLine}</p>
+      </div>
     </footer>
   );
 }

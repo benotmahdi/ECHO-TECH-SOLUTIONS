@@ -114,21 +114,9 @@
 }
 
 /*
- * Theme tokens. Every colour on the site is one of these variables; components use them through
- * Tailwind (bg-card, text-gold, ...) and never write a colour themselves.
- *
- * Gold has two roles, as in the ECHO app: --primary is the bright gold of fills (buttons, the
- * active language, chart bars) and --gold is the gold of text, icons and lines, darkened in the
- * light theme (#7A5C0E) so it stays readable on light grounds.
- *
- * The theme is set on <html data-theme> before the first paint by the inline script in
- * src/lib/theme.ts (the visitor's choice, else their system setting). Without JavaScript the
- * media query below follows the system setting.
- *
- * Contrast (WCAG 2.x), every text token on every surface it is used on, both themes: 4.75:1 at
- * the lowest. Re-check with the contrast script when a value changes.
+ * Brand theme tokens (aligned with ECHO desktop UI tokens).
+ * Surfaces step in tone without thin resting borders, gradients, or resting shadows.
  */
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -136,7 +124,6 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-background-alt: var(--background-alt);
   --color-foreground: var(--foreground);
@@ -148,6 +135,10 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-gold: var(--gold);
+  --color-salon: var(--salon);
+  --color-salon-fill: var(--salon-fill);
+  --color-spa: var(--spa);
+  --color-spa-fill: var(--spa-fill);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--border);
@@ -155,16 +146,22 @@
   --color-accent: var(--secondary);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
-  --shadow-soft: var(--shadow-soft);
-  --shadow-card: var(--shadow-card);
   --shadow-modal: var(--shadow-modal);
-  --shadow-button: var(--shadow-button);
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.75rem;
   --font-display: "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
   --font-body: "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --step-small: 0.875rem;
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.35vw, 1.375rem);
+  --step-subhead: clamp(1.5rem, 1.25rem + 0.45vw, 1.75rem);
+  --step-head: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+  --step-display: clamp(2.5rem, 0.95rem + 3.6vw, 4.5rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-hover: 180ms;
 }
 
 :root:lang(ar) {
@@ -172,118 +169,112 @@
   --font-body: "IBM Plex Sans Arabic", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Dark: the default, and the theme when the visitor or their system asks for it. */
+/* Dark: default ground with warm charcoal steps and ECHO brand accents. */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
   --background: #161616;
   --background-alt: #121212;
-  --card: #1d1d1d;
-  --secondary: #262626;
-  --border: #303030;
-  --foreground: #f0ede8;
-  --silver-dim: #b9b4ac;
-  --muted-foreground: #a29d95;
+  --card: #1f1f1f;
+  --secondary: #282828;
+  --border: #343434;
+  --foreground: #f1f1ee;
+  --silver-dim: #ccccca;
+  --muted-foreground: #a5a5a2;
   --primary: #c8a84b;
   --primary-hover: #d4b558;
   --primary-foreground: #15110a;
   --gold: #c8a84b;
+  --salon: #c77d95;
+  --salon-fill: #c77d95;
+  --spa: #5fa697;
+  --spa-fill: #5fa697;
   --destructive: #f2958c;
   --ring: #c8a84b;
-  --overlay: rgb(8 8 8 / 0.78);
-  --header-bg: rgb(22 22 22 / 0.86);
-  --hero-glow: rgb(200 168 75 / 0.16);
+  --overlay: rgb(8 8 8 / 0.8);
+  --header-bg: rgb(22 22 22 / 0.96);
   --scroll-thumb: rgb(200 168 75 / 0.32);
   --selection: rgb(200 168 75 / 0.32);
-  --shadow-soft: 0 20px 60px -30px rgb(0 0 0 / 0.8);
-  --shadow-card: 0 24px 60px -30px rgb(0 0 0 / 0.9);
-  --shadow-modal: 0 40px 120px -40px rgb(0 0 0 / 1);
-  --shadow-button: 0 20px 50px -20px rgb(200 168 75 / 0.55);
-  /* the 3D hero scene (read by HeroScene.tsx) */
-  --scene-metal: #1c1c1c;
-  --scene-metal-2: #232323;
-  --scene-bezel: #101010;
-  --scene-screen: #c8a84b;
-  --scene-key-light: #ffd98a;
-  --scene-fill-light: #ffffff;
-  --scene-spark-1: #c8a84b;
-  --scene-spark-2: #ffffff;
-  --logo-fill: linear-gradient(160deg, #f4f3f0, #bdb9b2 45%, #8e8a84);
+  --shadow-modal: 0 36px 96px -24px rgb(0 0 0 / 0.9);
+  /* 3D hero stage tokens read by hero-scene.ts */
+  --scene-chassis: #2b2b30;
+  --scene-chassis-dark: #1d1d21;
+  --scene-base: #232327;
+  --scene-bezel: #141416;
+  --scene-key-light: #fff0cf;
+  --scene-rim-light: #d8e2ff;
+  --scene-fill-light: #f4efe6;
+  --logo-fill: #f1f1ee;
 }
 
-/* Light: warm off-white grounds, soft warm shadows, dark gold for text and lines. */
+/* Light: low-chroma mineral limestone ground with full ink and accessible brand accents. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #f6f2ea;
-  --background-alt: #eee8dc;
-  --card: #fcfaf6;
-  --secondary: #ebe4d6;
-  --border: #dcd2bf;
-  --foreground: #1d1a15;
-  --silver-dim: #4a443a;
-  --muted-foreground: #655d50;
+  --background: #f5f4f0;
+  --background-alt: #ecebe6;
+  --card: #faf9f6;
+  --secondary: #e2e0da;
+  --border: #d4d1c9;
+  --foreground: #1b1a17;
+  --silver-dim: #46443e;
+  --muted-foreground: #5f5c55;
   --primary: #c8a84b;
   --primary-hover: #b8973a;
-  --primary-foreground: #1d1a15;
+  --primary-foreground: #1b1a17;
   --gold: #7a5c0e;
+  --salon: #ac4a6b;
+  --salon-fill: #c77d95;
+  --spa: #3f7568;
+  --spa-fill: #5fa697;
   --destructive: #a8241a;
   --ring: #7a5c0e;
-  --overlay: rgb(40 32 18 / 0.42);
-  --header-bg: rgb(246 242 234 / 0.88);
-  --hero-glow: rgb(200 168 75 / 0.22);
+  --overlay: rgb(28 26 20 / 0.46);
+  --header-bg: rgb(245 244 240 / 0.96);
   --scroll-thumb: rgb(122 92 14 / 0.38);
   --selection: rgb(200 168 75 / 0.38);
-  --shadow-soft: 0 1px 2px rgb(60 45 15 / 0.06), 0 18px 48px -28px rgb(60 45 15 / 0.32);
-  --shadow-card: 0 1px 2px rgb(60 45 15 / 0.06), 0 22px 50px -28px rgb(60 45 15 / 0.38);
-  --shadow-modal: 0 2px 6px rgb(60 45 15 / 0.08), 0 40px 100px -40px rgb(60 45 15 / 0.5);
-  --shadow-button: 0 14px 34px -18px rgb(122 92 14 / 0.6);
-  --scene-metal: #1c1c1c;
-  --scene-metal-2: #262626;
-  --scene-bezel: #121212;
-  --scene-screen: #c8a84b;
-  --scene-key-light: #fff1cf;
-  --scene-fill-light: #fffaf0;
-  --scene-spark-1: #a8882b;
-  --scene-spark-2: #7a5c0e;
-  --logo-fill: linear-gradient(160deg, #5c574e, #2f2b25 50%, #1d1a15);
+  --shadow-modal: 0 28px 80px -24px rgb(30 26 16 / 0.45);
+  --scene-chassis: #333339;
+  --scene-chassis-dark: #212126;
+  --scene-base: #28282d;
+  --scene-bezel: #161619;
+  --scene-key-light: #fff7e6;
+  --scene-rim-light: #e5ecff;
+  --scene-fill-light: #ffffff;
+  --logo-fill: #1b1a17;
 }
 
-/* No JavaScript and no saved choice: follow the system setting (same values as above). */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
-    --background: #f6f2ea;
-    --background-alt: #eee8dc;
-    --card: #fcfaf6;
-    --secondary: #ebe4d6;
-    --border: #dcd2bf;
-    --foreground: #1d1a15;
-    --silver-dim: #4a443a;
-    --muted-foreground: #655d50;
+    --background: #f5f4f0;
+    --background-alt: #ecebe6;
+    --card: #faf9f6;
+    --secondary: #e2e0da;
+    --border: #d4d1c9;
+    --foreground: #1b1a17;
+    --silver-dim: #46443e;
+    --muted-foreground: #5f5c55;
     --primary: #c8a84b;
     --primary-hover: #b8973a;
-    --primary-foreground: #1d1a15;
+    --primary-foreground: #1b1a17;
     --gold: #7a5c0e;
+    --salon: #ac4a6b;
+    --spa: #3f7568;
     --destructive: #a8241a;
     --ring: #7a5c0e;
-    --overlay: rgb(40 32 18 / 0.42);
-    --header-bg: rgb(246 242 234 / 0.88);
-    --hero-glow: rgb(200 168 75 / 0.22);
+    --overlay: rgb(28 26 20 / 0.46);
+    --header-bg: rgb(245 244 240 / 0.96);
     --scroll-thumb: rgb(122 92 14 / 0.38);
     --selection: rgb(200 168 75 / 0.38);
-    --shadow-soft: 0 1px 2px rgb(60 45 15 / 0.06), 0 18px 48px -28px rgb(60 45 15 / 0.32);
-    --shadow-card: 0 1px 2px rgb(60 45 15 / 0.06), 0 22px 50px -28px rgb(60 45 15 / 0.38);
-    --shadow-modal: 0 2px 6px rgb(60 45 15 / 0.08), 0 40px 100px -40px rgb(60 45 15 / 0.5);
-    --shadow-button: 0 14px 34px -18px rgb(122 92 14 / 0.6);
-    --scene-metal: #1c1c1c;
-    --scene-metal-2: #262626;
-    --scene-bezel: #121212;
-    --scene-screen: #c8a84b;
-    --scene-key-light: #fff1cf;
-    --scene-fill-light: #fffaf0;
-    --scene-spark-1: #a8882b;
-    --scene-spark-2: #7a5c0e;
-    --logo-fill: linear-gradient(160deg, #5c574e, #2f2b25 50%, #1d1a15);
+    --shadow-modal: 0 28px 80px -24px rgb(30 26 16 / 0.45);
+    --scene-chassis: #333339;
+    --scene-chassis-dark: #212126;
+    --scene-base: #28282d;
+    --scene-bezel: #161619;
+    --scene-key-light: #fff7e6;
+    --scene-rim-light: #e5ecff;
+    --scene-fill-light: #ffffff;
+    --logo-fill: #1b1a17;
   }
 }
 
@@ -294,13 +285,17 @@
 
   html {
     scrollbar-color: var(--scroll-thumb) var(--background-alt);
+    scrollbar-gutter: stable;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
+    overflow-x: clip;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
+    font-size: var(--step-body);
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -309,7 +304,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
@@ -323,54 +318,124 @@
     outline-offset: 2px;
   }
 
-  /* Anchored sections clear the fixed header. */
   [id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 5.5rem;
   }
 }
 
-/* Arabic letters join: any tracking breaks the joins. Unlayered, so it wins over utilities. */
+/* Arabic letters join: any tracking breaks the joins. */
 :lang(ar) * {
   letter-spacing: 0;
 }
 
-/* A short colour cross-fade while the theme switches (the class is set for ~300 ms). */
+.type-display {
+  font-size: var(--step-display);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.type-head {
+  font-size: var(--step-head);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.type-lead {
+  font-size: var(--step-lead);
+  line-height: 1.38;
+}
+
+.type-subhead {
+  font-size: var(--step-subhead);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.type-body {
+  font-size: var(--step-body);
+  line-height: 1.58;
+}
+
+.type-small {
+  font-size: var(--step-small);
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes echo-rise {
+    from {
+      opacity: 0.92;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes echo-beacon {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.48;
+      transform: scale(0.84);
+    }
+  }
+
+  .echo-reveal-pending {
+    opacity: 0.92;
+    transform: translateY(16px);
+  }
+
+  .echo-reveal-run {
+    animation: echo-rise 680ms var(--ease-expo) both;
+  }
+
+  .echo-delay-1 {
+    animation-delay: 80ms;
+  }
+
+  .echo-delay-2 {
+    animation-delay: 160ms;
+  }
+
+  .echo-delay-3 {
+    animation-delay: 240ms;
+  }
+
+  .echo-beacon {
+    animation: echo-beacon 2.6s ease-in-out infinite;
+  }
+}
+
 html.theme-switching,
 html.theme-switching *,
 html.theme-switching *::before,
 html.theme-switching *::after {
   transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease,
-    fill 0.25s ease,
-    stroke 0.25s ease,
-    box-shadow 0.25s ease !important;
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    fill 0.22s ease,
+    stroke 0.22s ease !important;
 }
 
-@utility bg-hero-glow {
-  background-image: radial-gradient(60% 55% at 70% 30%, var(--hero-glow), transparent 70%);
-}
-
-/* The pointer-following highlight of a TiltCard (--glow-x/y are set while hovering). */
-@utility tilt-glow {
-  background: radial-gradient(
-    340px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-    color-mix(in oklab, var(--primary) 16%, transparent),
-    transparent 70%
-  );
-}
-
-/* The ECHO mark (public/logo.svg) painted with the theme's metal: silver on dark, graphite on light. */
+/* Solid ECHO mark (public/logo.svg), zero CSS gradients. */
 @utility logo-mark {
   display: block;
   aspect-ratio: 779 / 466;
-  background: var(--logo-fill);
+  background-color: var(--logo-fill);
   -webkit-mask: url("/logo.svg") center / contain no-repeat;
   mask: url("/logo.svg") center / contain no-repeat;
 }
 
-/* The order/demo dialog: the page behind does not scroll; it fades and rises in when opened. */
+/* Native modal <dialog>: clean arrival and scroll lock on open. */
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -379,14 +444,14 @@ dialog.lead-dialog[open] {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
 }
 
 @starting-style {
   dialog.lead-dialog[open] {
     opacity: 0;
-    transform: translateY(12px) scale(0.98);
+    transform: translateY(10px) scale(0.985);
   }
 }
 

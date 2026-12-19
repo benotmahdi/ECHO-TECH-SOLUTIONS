@@ -24,27 +24,29 @@ function PrivacyPage() {
   const p = t.privacy;
 
   return (
-    <article className="mx-auto max-w-3xl px-5 pb-24 pt-32 sm:px-8 sm:pt-40">
-      <h1 className="text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
-        {p.title}
-      </h1>
-      <p className="mt-5 text-lg leading-relaxed text-silver-dim">{p.lede}</p>
-      <p className="mt-3 text-sm text-muted-foreground">{p.updated}</p>
+    <article className="mx-auto w-full max-w-[1440px] px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+      <div className="max-w-3xl">
+        <h1 className="type-display font-semibold text-foreground">{p.title}</h1>
+        <p className="type-lead mt-5 text-silver-dim">{p.lede}</p>
+        <p className="type-small mt-3 text-muted-foreground">{p.updated}</p>
+      </div>
 
-      <div className="mt-14 space-y-12">
+      <div className="mt-14 grid gap-6 md:grid-cols-2">
         {p.sections.map((section) => (
-          <section key={section.title}>
-            <h2 className="text-2xl font-semibold text-foreground">{section.title}</h2>
-            <div className="mt-4 space-y-4 text-base leading-relaxed text-silver-dim">
+          <section key={section.title} className="rounded-2xl bg-card p-6 sm:p-8">
+            <h2 className="type-subhead font-semibold text-foreground">{section.title}</h2>
+            <div className="mt-4 space-y-3">
               {section.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <p key={paragraph} className="type-body text-silver-dim">
+                  {paragraph}
+                </p>
               ))}
             </div>
           </section>
         ))}
       </div>
 
-      <div className="mt-10 flex flex-wrap gap-3">
+      <div className="mt-12 flex flex-wrap gap-3">
         <Link
           to="/support"
           hash="ask"
@@ -53,10 +55,10 @@ function PrivacyPage() {
           {p.supportLink}
         </Link>
         <WhatsAppLink
-          message={t.whatsapp.message}
-          className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+          message={t.finalCta.whatsappMessage}
+          className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-card"
         >
-          <MessageCircle className="h-4 w-4" />
+          <MessageCircle className="h-4 w-4 text-gold" />
           {p.whatsapp}
         </WhatsAppLink>
       </div>

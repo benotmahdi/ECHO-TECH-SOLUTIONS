@@ -1,7 +1,7 @@
 import { SITE_URL } from "./site-config";
 import { dictionaries, type Lang } from "./i18n/lang";
 
-const OG_LOCALE: Record<Lang, string> = { en: "en_US", fr: "fr_FR", ar: "ar_DZ" };
+const OG_LOCALE: Record<Lang, string> = { en: "en_US", fr: "fr_FR", ar: "ar_AR" };
 
 /**
  * Title, description, canonical URL and share card of a page, in the visitor's language. The

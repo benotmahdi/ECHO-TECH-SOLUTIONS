@@ -68,10 +68,10 @@ export default function LeadForm({
           <Check className="h-7 w-7" />
         </span>
         <div role="status">
-          <h2 id="lead-title" className="mt-5 text-xl font-semibold text-foreground">
+          <h2 id="lead-title" className="type-subhead mt-5 font-semibold text-foreground">
             {f.successTitle}
           </h2>
-          <p className="mt-2 text-base text-silver-dim">{f.successBody}</p>
+          <p className="type-body mt-2 text-silver-dim">{f.successBody}</p>
         </div>
         <button
           type="button"
@@ -92,15 +92,15 @@ export default function LeadForm({
         type="button"
         onClick={onDone}
         aria-label={f.close}
-        className="absolute end-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-silver-dim transition-colors hover:text-foreground"
+        className="absolute end-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-silver-dim transition-colors hover:text-foreground"
       >
         <X className="h-4 w-4" />
       </button>
 
-      <h2 id="lead-title" className="pe-10 text-2xl font-semibold text-foreground">
+      <h2 id="lead-title" className="type-subhead pe-10 font-semibold text-foreground">
         {copy.title}
       </h2>
-      <p className="mt-2 text-base text-silver-dim">{copy.sub}</p>
+      <p className="type-body mt-2 text-silver-dim">{copy.sub}</p>
 
       <div className="mt-6 space-y-4">
         {isOrder ? (
@@ -149,7 +149,7 @@ export default function LeadForm({
               {SETUPS.map((option) => (
                 <label
                   key={option}
-                  className="cursor-pointer rounded-xl border border-border px-3 py-2.5 text-center text-sm font-semibold text-silver-dim transition-colors hover:text-foreground has-[:checked]:border-gold/70 has-[:checked]:bg-primary/15 has-[:checked]:text-gold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--ring)]"
+                  className="cursor-pointer rounded-xl bg-secondary px-3 py-2.5 text-center text-sm font-semibold text-silver-dim transition-colors hover:text-foreground has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--ring)]"
                 >
                   <input
                     type="radio"

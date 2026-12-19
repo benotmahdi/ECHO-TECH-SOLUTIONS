@@ -6,7 +6,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`inline-flex items-center gap-1 rounded-full border border-border bg-secondary/60 p-1 ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full bg-secondary p-1 ${className}`}
       role="group"
       aria-label={t.nav.language}
     >
@@ -19,10 +19,10 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
           aria-label={option.label}
           lang={option.code}
           title={option.label}
-          className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-200 ${
+          className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold transition-colors duration-150 ${
             lang === option.code
               ? "bg-primary text-primary-foreground"
-              : "text-muted-foreground hover:text-foreground"
+              : "text-silver-dim hover:text-foreground"
           }`}
         >
           {option.short}

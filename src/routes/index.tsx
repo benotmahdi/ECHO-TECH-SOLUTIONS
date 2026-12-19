@@ -1,43 +1,17 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  BarChart3,
-  Boxes,
-  Calculator,
-  Check,
-  ClipboardList,
-  CloudOff,
-  DatabaseBackup,
-  Fingerprint,
-  Flower2,
-  Hand,
-  Infinity as InfinityIcon,
-  Languages,
-  MessageCircle,
-  Notebook,
-  Percent,
-  Receipt,
-  ScanBarcode,
-  Scissors,
-  ShieldCheck,
-  Sparkles,
-  UserSquare2,
-  Users,
-  Wallet,
-  Workflow,
-  Zap,
-} from "lucide-react";
-
-import { AppMockup } from "@/components/site/AppMockup";
-import { Reveal } from "@/components/site/Reveal";
-import { TiltCard } from "@/components/site/TiltCard";
-import { useT } from "@/lib/i18n";
-import { dictionaries } from "@/lib/i18n/lang";
-import { pageHead } from "@/lib/seo";
-import { useOpenLead } from "@/lib/lead";
-import { WhatsAppLink } from "@/components/site/WhatsAppLink";
+import { ArrowRight, MessageCircle } from "lucide-react";
 
 import { HeroVisual } from "@/components/site/HeroVisual";
+import { PricingSection } from "@/components/site/PricingSection";
+import { ProductExplorer } from "@/components/site/ProductExplorer";
+import { Reveal } from "@/components/site/Reveal";
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
+import { useLang } from "@/lib/i18n";
+import { dictionaries } from "@/lib/i18n/lang";
+import { useOpenLead } from "@/lib/lead";
+import { resolveScreenImage, type SetupVariant } from "@/lib/screens";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: ({ match }) => {
@@ -48,218 +22,153 @@ export const Route = createFileRoute("/")({
   component: SiteContent,
 });
 
-function Kicker({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
-      {children}
-    </span>
-  );
-}
-
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight text-foreground sm:text-4xl md:text-[2.75rem]">
-      {children}
-    </h2>
-  );
-}
+const CONTAINER = "mx-auto w-full max-w-[1440px] px-5 sm:px-8";
 
 function SiteContent() {
-  const t = useT();
+  const { t, lang } = useLang();
   const setLead = useOpenLead();
-  const v3 = t.v3;
+  const [heroVariant, setHeroVariant] = useState<SetupVariant>("barberos");
 
-  const moduleIcons = [ScanBarcode, Users, UserSquare2, Boxes, Wallet, BarChart3];
-  const businessIcons = [Scissors, Sparkles, Hand, Flower2];
-  const problemIcons = [Notebook, Receipt, Calculator, Wallet, Percent, ClipboardList, Boxes];
-  const securityIcons = [ShieldCheck, Users, Fingerprint, DatabaseBackup];
-  const valueIcons = [Zap, InfinityIcon, Workflow];
-  const variantIcons = [Scissors, Sparkles, Flower2];
+  const barberShot = resolveScreenImage("barberos", "dashboard", "dark", lang);
+  const salonShot = resolveScreenImage("salonos", "pos", "dark", lang);
+  const spaShot = resolveScreenImage("spaos", "pos", "dark", lang);
+  const arabicShot = resolveScreenImage("barberos", "pos", "dark", "ar");
+  const financialsShot = resolveScreenImage("barberos", "financials", "dark", lang);
+
+  const setupShots = [barberShot, salonShot, spaShot];
 
   return (
     <>
-      {/* HERO */}
-      <section id="home" className="relative overflow-hidden pb-20 pt-28 sm:pt-36">
-        <div className="bg-hero-glow pointer-events-none absolute inset-0" aria-hidden />
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
-            <Reveal>
-              <Kicker>{v3.hero.badge}</Kicker>
-              <h1 className="mt-5 text-4xl font-semibold leading-[1.05] text-foreground sm:text-6xl lg:text-[4.25rem]">
-                {v3.hero.title}
-              </h1>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-silver-dim sm:text-lg">
-                {v3.hero.sub}
-              </p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setLead("order")}
-                  className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-button transition-transform duration-200 hover:-translate-y-0.5"
-                >
-                  {v3.hero.order}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLead("demo")}
-                  className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
-                >
-                  {v3.hero.demo}
-                </button>
-                <WhatsAppLink
-                  message={t.whatsapp.message}
-                  className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-silver-dim transition-colors hover:text-foreground"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  {t.hero.whatsapp}
-                </WhatsAppLink>
-              </div>
-            </Reveal>
+      {/* 1. HYBRID CINEMA HERO */}
+      <section id="home" className="bg-background pb-16 pt-20 sm:pb-24 sm:pt-28">
+        <div className={CONTAINER}>
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <Reveal immediate>
+                <h1 className="type-display font-semibold text-foreground">{t.hero.title}</h1>
+              </Reveal>
+              <Reveal immediate delay={80}>
+                <p className="type-lead mt-4 max-w-xl text-silver-dim sm:mt-6">{t.hero.sub}</p>
+              </Reveal>
+              <Reveal immediate delay={160}>
+                <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setLead("order")}
+                    className="type-body inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-primary-foreground transition-transform duration-150 hover:-translate-y-0.5 hover:bg-primary-hover"
+                  >
+                    {t.hero.order}
+                    <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLead("demo")}
+                    className="type-body rounded-full bg-secondary px-6 py-3.5 font-semibold text-foreground transition-colors duration-150 hover:bg-card"
+                  >
+                    {t.hero.demo}
+                  </button>
+                  <WhatsAppLink
+                    message={t.finalCta.whatsappMessage}
+                    className="type-body inline-flex items-center gap-2 px-2 py-2 font-medium text-silver-dim transition-colors hover:text-foreground"
+                  >
+                    <MessageCircle className="h-4 w-4 text-gold" />
+                    {t.hero.whatsapp}
+                  </WhatsAppLink>
+                </div>
+              </Reveal>
+            </div>
 
-            <Reveal>
-              <HeroVisual />
+            <Reveal immediate delay={120} className="lg:col-span-7">
+              <HeroVisual variant={heroVariant} onSelectVariant={setHeroVariant} />
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* VARIANTS */}
-      <section id="variants" className="border-t border-border/60 py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <Kicker>{v3.variants.kicker}</Kicker>
-            <SectionTitle>{v3.variants.title}</SectionTitle>
+      {/* 2. INTERACTIVE REAL-APP EXPLORER */}
+      <section id="features" className="bg-background-alt py-20 sm:py-24">
+        <div className={CONTAINER}>
+          <div className="grid gap-8 pb-12 lg:grid-cols-12 lg:items-end">
+            <Reveal className="lg:col-span-5">
+              <h2 className="type-head font-semibold text-foreground">{t.explorer.title}</h2>
+            </Reveal>
+            <Reveal delay={80} className="lg:col-span-7">
+              <p className="type-body text-silver-dim">{t.explorer.sub}</p>
+            </Reveal>
+          </div>
+          <Reveal delay={120}>
+            <ProductExplorer />
           </Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {v3.variants.items.map((item, i) => {
-              const Icon = variantIcons[i]!;
+        </div>
+      </section>
+
+      {/* 3. THREE SIGNATURE EDITIONS (REAL SCREENS + BRAND ACCENTS) */}
+      <section id="setups" className="bg-background py-20 sm:py-24">
+        <div className={CONTAINER}>
+          <div className="grid gap-8 pb-12 lg:grid-cols-12 lg:items-end">
+            <Reveal className="lg:col-span-5">
+              <h2 className="type-head font-semibold text-foreground">{t.setups.title}</h2>
+            </Reveal>
+            <Reveal delay={80} className="lg:col-span-7">
+              <p className="type-body text-silver-dim">{t.setups.sub}</p>
+            </Reveal>
+          </div>
+
+          <div className="space-y-8">
+            {t.setups.items.map((item, i) => {
+              const shot = setupShots[i]!;
+              const barColor =
+                item.id === "barberos"
+                  ? "bg-primary"
+                  : item.id === "salonos"
+                    ? "bg-salon-fill"
+                    : "bg-spa-fill";
+              const textAccent =
+                item.id === "barberos"
+                  ? "text-gold"
+                  : item.id === "salonos"
+                    ? "text-salon"
+                    : "text-spa";
+
               return (
-                <Reveal key={item.name}>
-                  <TiltCard>
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/12 text-gold">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <h3 className="mt-5 text-xl font-semibold text-foreground">{item.name}</h3>
-                    <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
-                      {item.tag}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      {item.desc}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setLead("order")}
-                      className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-gold"
+                <Reveal key={item.id} delay={i * 70}>
+                  <article className="grid items-center gap-8 rounded-3xl bg-card p-6 sm:p-8 lg:grid-cols-12">
+                    <div className="lg:col-span-5">
+                      <span
+                        className={`block h-1.5 w-14 rounded-full ${barColor}`}
+                        aria-hidden="true"
+                      />
+                      <h3 className="type-subhead mt-6 font-semibold text-foreground">
+                        {item.name}
+                      </h3>
+                      <p className={`type-body mt-2 font-medium ${textAccent}`}>{item.audience}</p>
+                      <p className="type-body mt-4 text-foreground">{item.desc}</p>
+                      <button
+                        type="button"
+                        onClick={() => setLead("order")}
+                        className="mt-7 inline-flex items-center gap-2 rounded-full bg-secondary px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                      >
+                        {t.setups.cta}
+                        <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                      </button>
+                    </div>
+
+                    <div
+                      data-ui="true"
+                      className="overflow-hidden rounded-2xl bg-background-alt p-2 lg:col-span-7"
                     >
-                      {v3.hero.order}
-                      <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-                    </button>
-                  </TiltCard>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* CORE VALUES */}
-      <section className="border-t border-border/60 bg-background-alt py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <Kicker>{v3.values.kicker}</Kicker>
-            <SectionTitle>{v3.values.title}</SectionTitle>
-          </Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {v3.values.items.map((item, i) => {
-              const Icon = valueIcons[i]!;
-              return (
-                <Reveal key={item.name}>
-                  <TiltCard>
-                    <Icon className="h-6 w-6 text-gold" />
-                    <h3 className="mt-5 text-lg font-semibold text-foreground">{item.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {item.desc}
-                    </p>
-                  </TiltCard>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* BUSINESSES */}
-      <section id="businesses" className="border-t border-border/60 py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <Kicker>{t.businesses.kicker}</Kicker>
-            <SectionTitle>{t.businesses.title}</SectionTitle>
-          </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {t.businesses.items.map((item, i) => {
-              const Icon = businessIcons[i]!;
-              return (
-                <Reveal key={item}>
-                  <div className="group h-full rounded-2xl border border-border bg-card p-6 transition-colors hover:border-gold/50">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/12 text-gold">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <p className="mt-5 text-lg font-semibold text-foreground">{item}</p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* PROBLEM */}
-      <section className="border-t border-border/60 bg-background-alt py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <Kicker>{t.problem.kicker}</Kicker>
-            <SectionTitle>{t.problem.title}</SectionTitle>
-          </Reveal>
-          <div className="mt-10 flex flex-wrap gap-3">
-            {t.problem.items.map((item, i) => {
-              const Icon = problemIcons[i]!;
-              return (
-                <Reveal key={item}>
-                  <span className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary/40 px-4 py-3 text-sm text-silver-dim">
-                    <Icon className="h-4 w-4 text-muted-foreground" />
-                    {item}
-                  </span>
-                </Reveal>
-              );
-            })}
-          </div>
-          <Reveal>
-            <p className="mt-10 text-sm font-semibold uppercase tracking-[0.28em] text-gold sm:text-base">
-              {t.problem.bridge}
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* SOLUTION */}
-      <section id="features" className="border-t border-border/60 py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <Kicker>{t.solution.kicker}</Kicker>
-            <SectionTitle>{t.solution.title}</SectionTitle>
-          </Reveal>
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {t.solution.modules.map((mod, i) => {
-              const Icon = moduleIcons[i]!;
-              return (
-                <Reveal key={mod.name}>
-                  <article className="h-full rounded-2xl border border-border bg-card p-6 transition-colors hover:border-gold/50">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/12 text-gold">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <h3 className="mt-5 text-lg font-semibold text-foreground">{mod.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{mod.desc}</p>
+                      <img
+                        src={shot.src}
+                        srcSet={shot.srcSet}
+                        sizes="(min-width: 1024px) 780px, 92vw"
+                        width={1366}
+                        height={768}
+                        alt={item.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="block aspect-video w-full rounded-xl object-cover"
+                      />
+                    </div>
                   </article>
                 </Reveal>
               );
@@ -268,187 +177,167 @@ function SiteContent() {
         </div>
       </section>
 
-      {/* OFFLINE */}
-      <section id="why" className="border-t border-border/60 bg-background-alt py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-            <Reveal>
-              <Kicker>{t.offline.kicker}</Kicker>
-              <SectionTitle>{t.offline.title}</SectionTitle>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-silver-dim">
-                {t.offline.body}
-              </p>
-            </Reveal>
-            <Reveal>
-              <div className="flex items-center justify-center rounded-3xl border border-border bg-card p-12">
-                <CloudOff className="h-24 w-24 text-gold" strokeWidth={1.1} />
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* WHATSAPP */}
-      <section className="border-t border-border/60 py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-            <Reveal>
-              <Kicker>{t.whatsapp.kicker}</Kicker>
-              <SectionTitle>{t.whatsapp.title}</SectionTitle>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-silver-dim">
-                {t.whatsapp.body}
-              </p>
-              <ul className="mt-6 space-y-3">
-                {t.whatsapp.points.map((point) => (
-                  <li key={point} className="flex items-center gap-3 text-sm text-foreground">
-                    <Check className="h-4 w-4 text-gold" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal>
-              <div className="flex items-center justify-center rounded-3xl border border-border bg-card p-12">
-                <MessageCircle className="h-24 w-24 text-gold" strokeWidth={1.1} />
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* SECURITY */}
-      <section className="border-t border-border/60 bg-background-alt py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <Kicker>{t.security.kicker}</Kicker>
-            <SectionTitle>{t.security.title}</SectionTitle>
-          </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {t.security.items.map((item, i) => {
-              const Icon = securityIcons[i]!;
-              return (
-                <Reveal key={item}>
-                  <div className="h-full rounded-2xl border border-border bg-card p-6">
-                    <Icon className="h-6 w-6 text-gold" />
-                    <p className="mt-4 text-sm font-medium text-foreground">{item}</p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* LANGUAGES */}
-      <section className="border-t border-border/60 py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <Kicker>{t.languages.kicker}</Kicker>
-            <SectionTitle>{t.languages.title}</SectionTitle>
-            <p className="mt-5 max-w-xl text-base text-silver-dim">{t.languages.body}</p>
-          </Reveal>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {t.languages.list.map((item, i) => (
-              <Reveal key={item}>
-                <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground">
-                  <Languages className="h-4 w-4 text-gold" />
-                  {item}
-                </span>
+      {/* 4. OFFLINE RELIABILITY, BACKUPS & WHATSAPP RECEIPTS */}
+      <section id="offline" className="bg-background-alt py-20 sm:py-24">
+        <div className={CONTAINER}>
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <Reveal>
+                <h2 className="type-head font-semibold text-foreground">{t.reliability.title}</h2>
+                <p className="type-lead mt-5 text-silver-dim">{t.reliability.sub}</p>
               </Reveal>
-            ))}
-          </div>
-          <Reveal>
-            <p className="mt-6 text-sm text-muted-foreground">{t.languages.site}</p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* WORKFLOW */}
-      <section className="border-t border-border/60 bg-background-alt py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <Kicker>{t.workflow.kicker}</Kicker>
-            <SectionTitle>{t.workflow.title}</SectionTitle>
-          </Reveal>
-          <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {t.workflow.steps.map((step, i) => (
-              <Reveal key={step}>
-                <li className="h-full rounded-2xl border border-border bg-card p-5">
-                  <span className="text-xs font-semibold text-gold">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <p className="mt-3 text-sm font-medium text-foreground">{step}</p>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* BENEFITS */}
-      <section className="border-t border-border/60 py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <Kicker>{t.benefits.kicker}</Kicker>
-            <SectionTitle>{t.benefits.title}</SectionTitle>
-          </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {t.benefits.items.map((item, i) => (
-              <Reveal key={item}>
-                <div className="h-full rounded-2xl border border-border bg-card p-6">
-                  <Check className="h-5 w-5 text-gold" />
-                  <p className="mt-4 text-sm font-medium text-foreground">{item}</p>
+              <Reveal delay={80}>
+                <div data-ui="true" className="mt-8 overflow-hidden rounded-2xl bg-card p-2">
+                  <img
+                    src={financialsShot.src}
+                    srcSet={financialsShot.srcSet}
+                    sizes="(min-width: 1024px) 560px, 92vw"
+                    width={1366}
+                    height={768}
+                    alt={t.explorer.tabs.financials}
+                    loading="lazy"
+                    decoding="async"
+                    className="block aspect-video w-full rounded-xl object-cover"
+                  />
                 </div>
               </Reveal>
-            ))}
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
+              {t.reliability.points.map((point, idx) => (
+                <Reveal key={point.title} delay={idx * 60}>
+                  <div className="flex h-full flex-col justify-between rounded-2xl bg-card p-6 sm:p-8">
+                    <div>
+                      <h3 className="type-subhead font-semibold text-foreground">{point.title}</h3>
+                      <p className="type-body mt-3 text-silver-dim">{point.body}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SHOWCASE */}
-      <section className="border-t border-border/60 bg-background-alt py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <Kicker>{t.showcase.kicker}</Kicker>
-            <SectionTitle>{t.showcase.title}</SectionTitle>
-            <p className="mt-5 max-w-xl text-base text-silver-dim">{t.showcase.sub}</p>
-          </Reveal>
-          <Reveal className="mt-10">
-            <AppMockup />
-          </Reveal>
+      {/* 5. INTERNATIONAL LANGUAGES, CURRENCY & DELIVERY */}
+      <section id="global" className="bg-background py-20 sm:py-24">
+        <div className={CONTAINER}>
+          <div className="grid gap-8 pb-12 lg:grid-cols-12 lg:items-end">
+            <Reveal className="lg:col-span-5">
+              <h2 className="type-head font-semibold text-foreground">{t.global.title}</h2>
+            </Reveal>
+            <Reveal delay={80} className="lg:col-span-7">
+              <p className="type-body text-silver-dim">{t.global.sub}</p>
+            </Reveal>
+          </div>
+
+          <div className="grid gap-8 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <div className="flex h-full flex-col justify-between rounded-3xl bg-card p-6 sm:p-8">
+                <div>
+                  <h3 className="type-subhead font-semibold text-foreground">
+                    {t.global.languagesTitle}
+                  </h3>
+                  <p className="type-body mt-3 text-silver-dim">{t.global.languagesBody}</p>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {t.global.languages.map((langName) => (
+                      <span
+                        key={langName}
+                        className="rounded-full bg-secondary px-4 py-2 text-sm font-medium text-foreground"
+                      >
+                        {langName}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div
+                  data-ui="true"
+                  className="mt-8 overflow-hidden rounded-2xl bg-background-alt p-2"
+                >
+                  <img
+                    src={arabicShot.src}
+                    srcSet={arabicShot.srcSet}
+                    sizes="(min-width: 1024px) 540px, 92vw"
+                    width={1366}
+                    height={768}
+                    alt="ECHO Arabic RTL desktop interface"
+                    loading="lazy"
+                    decoding="async"
+                    className="block aspect-video w-full rounded-xl object-cover"
+                  />
+                </div>
+              </div>
+            </Reveal>
+
+            <div className="flex flex-col gap-8 lg:col-span-7">
+              <Reveal delay={70} className="flex-1">
+                <div className="h-full rounded-3xl bg-card p-6 sm:p-8">
+                  <h3 className="type-subhead font-semibold text-foreground">
+                    {t.global.currenciesTitle}
+                  </h3>
+                  <p className="type-body mt-3 text-silver-dim">{t.global.currenciesBody}</p>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {t.global.currencies.map((code) => (
+                      <span
+                        key={code}
+                        className="rounded-full bg-secondary px-3.5 py-1.5 text-sm font-semibold text-foreground tabular-nums"
+                      >
+                        {code}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+
+              <Reveal delay={140} className="flex-1">
+                <div className="h-full rounded-3xl bg-card p-6 sm:p-8">
+                  <h3 className="type-subhead font-semibold text-foreground">
+                    {t.global.deliveryTitle}
+                  </h3>
+                  <p className="type-body mt-3 text-silver-dim">{t.global.deliveryBody}</p>
+                </div>
+              </Reveal>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section id="contact" className="border-t border-border/60 py-24">
-        <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
+      {/* 6. COUNTRY-AWARE PRICING, COMMERCIAL TERMS & HARDWARE SPECS */}
+      <PricingSection containerClass={CONTAINER} />
+
+      {/* 7. DIRECT CLOSE CTA */}
+      <section id="contact" className="bg-background py-20 sm:py-24">
+        <div className={CONTAINER}>
           <Reveal>
-            <h2 className="text-3xl font-semibold leading-tight text-foreground sm:text-5xl">
-              {t.finalCta.title}
-            </h2>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => setLead("order")}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-button transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                {v3.hero.order}
-                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setLead("demo")}
-                className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
-              >
-                {v3.hero.demo}
-              </button>
-              <WhatsAppLink
-                message={t.whatsapp.message}
-                className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
-              >
-                <MessageCircle className="h-4 w-4" />
-                {t.finalCta.whatsapp}
-              </WhatsAppLink>
+            <div className="grid items-center gap-8 rounded-3xl bg-card p-6 sm:p-8 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <h2 className="type-head font-semibold text-foreground">{t.finalCta.title}</h2>
+                <p className="type-lead mt-4 max-w-xl text-silver-dim">{t.finalCta.sub}</p>
+              </div>
+              <div className="flex flex-wrap gap-3 lg:col-span-7 lg:justify-end">
+                <button
+                  type="button"
+                  onClick={() => setLead("order")}
+                  className="type-body inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-primary-foreground transition-transform duration-150 hover:-translate-y-0.5 hover:bg-primary-hover"
+                >
+                  {t.hero.order}
+                  <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLead("demo")}
+                  className="type-body rounded-full bg-secondary px-7 py-3.5 font-semibold text-foreground transition-colors hover:bg-background-alt"
+                >
+                  {t.hero.demo}
+                </button>
+                <WhatsAppLink
+                  message={t.finalCta.whatsappMessage}
+                  className="type-body inline-flex items-center gap-2 rounded-full bg-secondary px-7 py-3.5 font-semibold text-foreground transition-colors hover:bg-background-alt"
+                >
+                  <MessageCircle className="h-4 w-4 text-gold" />
+                  {t.finalCta.whatsapp}
+                </WhatsAppLink>
+              </div>
             </div>
           </Reveal>
         </div>

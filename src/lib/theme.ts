@@ -7,7 +7,7 @@ export const THEME_STORAGE_KEY = "echo.theme";
  * Runs in <head> before the first paint (inline, allowed by its hash in the Content-Security-
  * Policy): sets <html data-theme> from the saved choice or the system setting, and adds the
  * browser's theme-color from the theme's background token. Keep it small and self-contained:
- * any change to this string changes its hash, which src/start.ts computes from this constant.
+ * any change to this string changes its hash, which vite.config.ts computes at build time.
  */
 export const THEME_SCRIPT = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("${THEME_STORAGE_KEY}")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.dataset.theme=t;var m=document.createElement("meta");m.name="theme-color";m.content=getComputedStyle(d).getPropertyValue("--background").trim();document.head.appendChild(m)})()`;
 

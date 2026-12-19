@@ -39,15 +39,12 @@ export function SupportForm() {
 
   if (status === "done") {
     return (
-      <div
-        role="status"
-        className="rounded-3xl border border-border bg-card p-8 text-center shadow-soft"
-      >
+      <div role="status" className="rounded-2xl bg-card p-8 text-center">
         <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary/15 text-gold">
           <Check className="h-7 w-7" />
         </span>
-        <h3 className="mt-5 text-xl font-semibold text-foreground">{s.successTitle}</h3>
-        <p className="mt-2 text-base text-silver-dim">{s.successBody}</p>
+        <h3 className="type-subhead mt-5 font-semibold text-foreground">{s.successTitle}</h3>
+        <p className="type-body mt-2 text-silver-dim">{s.successBody}</p>
       </div>
     );
   }
@@ -57,7 +54,7 @@ export function SupportForm() {
       ref={form}
       onSubmit={submit}
       noValidate
-      className="relative rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8"
+      className="relative rounded-2xl bg-card p-6 sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField

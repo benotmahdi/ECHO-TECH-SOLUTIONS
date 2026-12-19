@@ -1,8 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import type { LeadKind } from "@/lib/lead";
 
-// The form and its validation (zod) stay out of the first page load; they are fetched once the
-// page is idle, so opening the dialog does not wait for them.
 const loadLeadForm = () => import("./LeadForm");
 const LeadForm = lazy(loadLeadForm);
 
@@ -44,10 +42,9 @@ export function LeadModal({ kind, onClose }: { kind: LeadKind; onClose: () => vo
         opener.current?.focus();
       }}
       onClick={(event) => {
-        // The dialog box fills its own padding, so a click on the dialog itself is on the backdrop.
         if (event.target === dialog.current) dialog.current.close();
       }}
-      className="lead-dialog m-auto max-h-[calc(100svh-2rem)] w-[min(32rem,calc(100%-2rem))] overflow-y-auto overscroll-contain rounded-3xl border border-border bg-card p-0 text-foreground shadow-modal backdrop:bg-[var(--overlay)] backdrop:backdrop-blur-sm"
+      className="lead-dialog m-auto max-h-[calc(100svh-2rem)] w-[min(32rem,calc(100%-2rem))] overflow-y-auto overscroll-contain rounded-3xl bg-card p-0 text-foreground shadow-modal backdrop:bg-[var(--overlay)]"
     >
       {round > 0 ? (
         <Suspense fallback={<div className="min-h-96" />}>

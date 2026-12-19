@@ -5,7 +5,7 @@ import { applyTheme, currentTheme, savedTheme, type Theme } from "@/lib/theme";
 
 /**
  * Sun/moon switch. The icon follows <html data-theme> through CSS, so it is right from the first
- * paint; the pressed state is known only once the page runs (the server cannot see the theme).
+ * paint; the pressed state is known only once the page runs.
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const t = useT();
@@ -13,7 +13,6 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
 
   useEffect(() => {
     setTheme(currentTheme());
-    // Until the visitor picks a theme here, follow their system setting live.
     const media = window.matchMedia("(prefers-color-scheme: light)");
     const onChange = () => {
       if (savedTheme()) return;
@@ -38,7 +37,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       aria-label={t.theme.dark}
       aria-pressed={theme === null ? undefined : theme === "dark"}
       title={t.theme.dark}
-      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-secondary/60 text-foreground transition-colors hover:text-gold ${className}`}
+      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground transition-colors hover:text-gold ${className}`}
     >
       <Moon className="hidden h-4 w-4 dark:block" />
       <Sun className="hidden h-4 w-4 light:block" />
