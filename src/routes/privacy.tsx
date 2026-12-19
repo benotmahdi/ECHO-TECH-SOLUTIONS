@@ -1,8 +1,9 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { MessageCircle } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/lang";
 import { pageHead } from "@/lib/seo";
+import { COMPANY_INFO, mailtoLink } from "@/lib/site-config";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 
 export const Route = createFileRoute("/privacy")({
@@ -61,6 +62,13 @@ function PrivacyPage() {
           <MessageCircle className="h-4 w-4 text-gold" />
           {p.whatsapp}
         </WhatsAppLink>
+        <a
+          href={mailtoLink(t.finalCta.emailSubject)}
+          className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-card"
+        >
+          <Mail className="h-4 w-4 text-gold" />
+          {COMPANY_INFO.email}
+        </a>
       </div>
     </article>
   );

@@ -338,6 +338,7 @@ export const fr: Dict = {
     sub: "Réservez une démonstration en direct ou demandez votre offre de licence.",
     whatsapp: "Discuter sur WhatsApp",
     whatsappMessage: "Bonjour, j'aimerais en savoir plus sur ECHO.",
+    emailSubject: "Demande ECHO",
   },
   theme: {
     dark: "Changer de thème clair ou sombre",
@@ -379,11 +380,12 @@ export const fr: Dict = {
       },
       {
         q: "Comment fonctionnent les tarifs et la devise locale ?",
-        a: "Les tarifs s'affichent automatiquement dans votre devise locale selon votre région. Contactez-nous sur WhatsApp ou par e-mail pour des licences multi-postes ou un devis d'installation sur mesure.",
+        a: "Les tarifs s'affichent automatiquement dans votre devise locale selon votre région. Contactez-nous sur WhatsApp ou à contact@echosoft.online pour des licences multi-postes ou un devis d'installation sur mesure.",
       },
     ],
     formTitle: "Contacter l'assistance",
-    formSub: "Écrivez-nous ici ou sur WhatsApp. Réponse en français, anglais ou arabe.",
+    formSub:
+      "Écrivez-nous ici, par e-mail à contact@echosoft.online ou sur WhatsApp. Réponse en français, anglais ou arabe.",
     name: "Votre nom",
     email: "Adresse e-mail",
     phone: "Numéro de téléphone (facultatif)",
@@ -437,7 +439,7 @@ export const fr: Dict = {
         title: "Conservation et droits",
         paragraphs: [
           "Les demandes sans suite sont conservées 12 mois au maximum après le dernier échange. Les dossiers clients sont conservés pendant la durée du support et des obligations comptables.",
-          "Conformément à la loi algérienne n° 18-07 et aux principes applicables de protection des données, vous pouvez demander l'accès, la rectification ou la suppression de vos coordonnées via l'assistance ou WhatsApp.",
+          "Conformément à la loi algérienne n° 18-07 et aux principes applicables de protection des données, vous pouvez demander l'accès, la rectification ou la suppression de vos coordonnées par e-mail à contact@echosoft.online, via l'assistance ou sur WhatsApp.",
         ],
       },
     ],

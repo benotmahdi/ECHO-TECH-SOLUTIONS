@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ChevronDown, MessageCircle } from "lucide-react";
+import { ChevronDown, Mail, MessageCircle } from "lucide-react";
 import { SupportForm } from "@/components/site/SupportForm";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { useT } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/lang";
 import { pageHead } from "@/lib/seo";
+import { COMPANY_INFO, mailtoLink } from "@/lib/site-config";
 
 // The ECHO app's Support button opens https://www.echosoft.online/support: keep this path.
 export const Route = createFileRoute("/support")({
@@ -68,13 +69,22 @@ function SupportPage() {
             {s.formTitle}
           </h2>
           <p className="type-body mt-4 text-silver-dim">{s.formSub}</p>
-          <WhatsAppLink
-            message={t.finalCta.whatsappMessage}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-card"
-          >
-            <MessageCircle className="h-4 w-4 text-gold" />
-            {t.finalCta.whatsapp}
-          </WhatsAppLink>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <WhatsAppLink
+              message={t.finalCta.whatsappMessage}
+              className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-card"
+            >
+              <MessageCircle className="h-4 w-4 text-gold" />
+              {t.finalCta.whatsapp}
+            </WhatsAppLink>
+            <a
+              href={mailtoLink(t.finalCta.emailSubject)}
+              className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-card"
+            >
+              <Mail className="h-4 w-4 text-gold" />
+              {COMPANY_INFO.email}
+            </a>
+          </div>
         </div>
         <SupportForm />
       </section>

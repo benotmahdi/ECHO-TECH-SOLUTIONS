@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 
 import { HeroVisual } from "@/components/site/HeroVisual";
 import { PricingSection } from "@/components/site/PricingSection";
@@ -12,6 +12,7 @@ import { dictionaries } from "@/lib/i18n/lang";
 import { useOpenLead } from "@/lib/lead";
 import { resolveScreenImage, type SetupVariant } from "@/lib/screens";
 import { pageHead } from "@/lib/seo";
+import { COMPANY_INFO, mailtoLink } from "@/lib/site-config";
 
 export const Route = createFileRoute("/")({
   head: ({ match }) => {
@@ -337,6 +338,13 @@ function SiteContent() {
                   <MessageCircle className="h-4 w-4 text-gold" />
                   {t.finalCta.whatsapp}
                 </WhatsAppLink>
+                <a
+                  href={mailtoLink(t.finalCta.emailSubject)}
+                  className="type-body inline-flex items-center gap-2 rounded-full bg-secondary px-7 py-3.5 font-semibold text-foreground transition-colors hover:bg-background-alt"
+                >
+                  <Mail className="h-4 w-4 text-gold" />
+                  {COMPANY_INFO.email}
+                </a>
               </div>
             </div>
           </Reveal>

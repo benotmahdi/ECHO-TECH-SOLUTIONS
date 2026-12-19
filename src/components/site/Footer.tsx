@@ -1,8 +1,9 @@
+import { Mail } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useT } from "@/lib/i18n";
-import { COMPANY_INFO } from "@/lib/site-config";
+import { COMPANY_INFO, mailtoLink } from "@/lib/site-config";
 
 export function Footer() {
   const t = useT();
@@ -18,6 +19,13 @@ export function Footer() {
         <div className="max-w-md">
           <Logo className="h-10" />
           <p className="type-small mt-4 text-silver-dim">{t.footer.tagline}</p>
+          <a
+            href={mailtoLink()}
+            className="type-small mt-2 inline-flex items-center gap-2 text-foreground transition-colors hover:text-gold"
+          >
+            <Mail className="h-4 w-4 text-gold" />
+            <span>{COMPANY_INFO.email}</span>
+          </a>
         </div>
         <div className="flex flex-col gap-4">
           <nav className="flex flex-wrap gap-x-7 gap-y-2 text-sm text-foreground">

@@ -337,6 +337,7 @@ export const en = {
     sub: "Book a live walkthrough of your edition or request a licence quote for your shop.",
     whatsapp: "Chat on WhatsApp",
     whatsappMessage: "Hello, I would like to know more about ECHO.",
+    emailSubject: "ECHO Inquiry",
   },
   theme: {
     dark: "Toggle dark or light theme",
@@ -378,11 +379,12 @@ export const en = {
       },
       {
         q: "How do pricing and local currency work?",
-        a: "Pricing is automatically displayed in your local currency for your region. Contact us on WhatsApp or email for multi-station licensing or custom setup quotes.",
+        a: "Pricing is automatically displayed in your local currency for your region. Contact us on WhatsApp or at contact@echosoft.online for multi-station licensing or custom setup quotes.",
       },
     ],
     formTitle: "Ask support",
-    formSub: "Send us a message here or via WhatsApp. We reply in English, French or Arabic.",
+    formSub:
+      "Send us a message here, email contact@echosoft.online, or chat via WhatsApp. We reply in English, French or Arabic.",
     name: "Your name",
     email: "Email address",
     phone: "Phone number (optional)",
@@ -436,7 +438,7 @@ export const en = {
         title: "Retention & your rights",
         paragraphs: [
           "Pre-sales inquiries are retained for at most 12 months after our last exchange. Customer licensing records are kept while your licence and support remain active and as required for accounting.",
-          "Depending on your jurisdiction (including Algerian Law 18-07 and applicable international data protection rules), you may request access, correction or deletion of your contact data at any time through our support form or WhatsApp.",
+          "Depending on your jurisdiction (including Algerian Law 18-07 and applicable international data protection rules), you may request access, correction or deletion of your contact data at any time via contact@echosoft.online, our support form or WhatsApp.",
         ],
       },
     ],
