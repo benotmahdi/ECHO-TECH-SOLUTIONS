@@ -2,7 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { Mail, MessageCircle } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/lang";
-import { pageHead } from "@/lib/seo";
+import { buildPrivacyJsonLd, pageHead } from "@/lib/seo";
 import { COMPANY_INFO, mailtoLink } from "@/lib/site-config";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 
@@ -10,11 +10,17 @@ export const Route = createFileRoute("/privacy")({
   head: ({ match }) => {
     const lang = match.context.lang;
     const t = dictionaries[lang];
+    const title = `${t.privacy.title} | ECHO`;
     return pageHead({
       lang,
       path: "/privacy",
-      title: `${t.privacy.title} | ECHO`,
+      title,
       description: t.privacy.description,
+      jsonLd: buildPrivacyJsonLd({
+        lang,
+        title,
+        description: t.privacy.description,
+      }),
     });
   },
   component: PrivacyPage,

@@ -98,7 +98,13 @@ export const Route = createRootRoute({
         { name: OFFER_META_NAME, content: JSON.stringify(match.context.offer) },
         { title: notFound ? `${t.notFound.title} | ECHO` : t.seo.title },
         { name: "description", content: t.seo.description },
-        ...(notFound ? [{ name: "robots", content: "noindex" }] : []),
+        {
+          name: "robots",
+          content: notFound
+            ? "noindex"
+            : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        },
+        { name: "theme-color", content: "#161616" },
         { property: "og:site_name", content: "ECHO" },
         { property: "og:type", content: "website" },
       ],
@@ -114,6 +120,7 @@ export const Route = createRootRoute({
         { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
         { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+        { rel: "manifest", href: "/site.webmanifest" },
       ],
     };
   },

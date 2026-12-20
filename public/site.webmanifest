@@ -1,0 +1,21 @@
+{
+  "name": "ECHO: Offline POS for Barbershops, Salons & Spas",
+  "short_name": "ECHO POS",
+  "description": "Offline Windows desktop POS software for barbershops (BarberOS), beauty salons (SalonOS), and spas (SpaOS).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#161616",
+  "theme_color": "#d4b158",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

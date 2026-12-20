@@ -4,7 +4,7 @@ import { SupportForm } from "@/components/site/SupportForm";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { useT } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/lang";
-import { pageHead } from "@/lib/seo";
+import { buildFaqJsonLd, pageHead } from "@/lib/seo";
 import { COMPANY_INFO, mailtoLink } from "@/lib/site-config";
 
 // The ECHO app's Support button opens https://www.echosoft.online/support: keep this path.
@@ -17,6 +17,7 @@ export const Route = createFileRoute("/support")({
       path: "/support",
       title: `${t.support.title} | ECHO`,
       description: t.support.description,
+      jsonLd: buildFaqJsonLd(t.support.faq),
     });
   },
   component: SupportPage,

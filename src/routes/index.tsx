@@ -11,14 +11,24 @@ import { useLang } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/lang";
 import { useOpenLead } from "@/lib/lead";
 import { resolveScreenImage, type SetupVariant } from "@/lib/screens";
-import { pageHead } from "@/lib/seo";
+import { buildHomeJsonLd, pageHead } from "@/lib/seo";
 import { COMPANY_INFO, mailtoLink } from "@/lib/site-config";
 
 export const Route = createFileRoute("/")({
   head: ({ match }) => {
     const lang = match.context.lang;
     const t = dictionaries[lang];
-    return pageHead({ lang, path: "/", title: t.seo.title, description: t.seo.description });
+    return pageHead({
+      lang,
+      path: "/",
+      title: t.seo.title,
+      description: t.seo.description,
+      jsonLd: buildHomeJsonLd({
+        lang,
+        description: t.seo.description,
+        offer: match.context.offer,
+      }),
+    });
   },
   component: SiteContent,
 });

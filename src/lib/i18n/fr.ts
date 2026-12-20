@@ -5,7 +5,7 @@ export const fr: Dict = {
   seo: {
     title: "ECHO : Caisse hors ligne pour barbiers, salons et spas",
     description:
-      "ECHO est un logiciel de caisse bureau hors ligne pour barbershops, salons de beauté et spas dans le monde entier. Ventes, commissions, clients, stock et caisse.",
+      "ECHO (BarberOS, SalonOS, SpaOS) est un logiciel de caisse Windows hors ligne pour barbiers, salons de beauté et spas : ventes, commissions, clients et stock.",
   },
   nav: {
     features: "Fonctions",

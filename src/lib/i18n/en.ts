@@ -3,7 +3,7 @@ export const en = {
   seo: {
     title: "ECHO: Offline POS for Barbershops, Salons & Spas",
     description:
-      "ECHO is a professional offline desktop POS for barbershops, beauty salons and spas worldwide. Sales, per-worker commissions, clients, stock and cash in one app.",
+      "ECHO (BarberOS, SalonOS, SpaOS) is an offline Windows desktop POS for barbershops, beauty salons and spas. Checkout, commissions, clients, stock and Z-reports.",
   },
   nav: {
     features: "Features",
