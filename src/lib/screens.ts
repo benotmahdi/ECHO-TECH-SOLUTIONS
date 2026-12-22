@@ -54,8 +54,8 @@ const AVAILABLE_SCREENS = new Set([
 ]);
 
 /**
- * Resolves the exact real ECHO POS screenshot path (full 1366x768 + 720w responsive WebP),
- * falling back cleanly across language, theme, and variant where needed.
+ * Resolves the exact lossless 1366x768 ECHO POS screenshot WebP (smaller and sharper than lossy
+ * downscales on crisp UI text), falling back cleanly across language, theme, and variant.
  */
 export function resolveScreenImage(
   variant: SetupVariant,
@@ -73,8 +73,9 @@ export function resolveScreenImage(
     `barberos-${view}-dark-en`,
   ];
   const hit = candidates.find((c) => AVAILABLE_SCREENS.has(c)) ?? "barberos-pos-dark-en";
+  const url = `/screens/${hit}.webp`;
   return {
-    src: `/screens/${hit}.webp`,
-    srcSet: `/screens/${hit}-720.webp 720w, /screens/${hit}.webp 1366w`,
+    src: url,
+    srcSet: `${url} 1366w`,
   };
 }

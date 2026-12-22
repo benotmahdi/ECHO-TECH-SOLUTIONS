@@ -9,6 +9,8 @@ import {
   ExtrudeGeometry,
   Group,
   HemisphereLight,
+  LinearFilter,
+  LinearMipmapLinearFilter,
   MathUtils,
   Mesh,
   MeshBasicMaterial,
@@ -184,7 +186,8 @@ export function mountHeroScene(
     alpha: true,
     powerPreference: "high-performance",
   });
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  // Supersample >=2x (capped at 3x) so small UI text inside the 3D screen stays razor sharp even on 1x displays.
+  const pixelRatio = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
   renderer.setPixelRatio(pixelRatio);
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.06;
@@ -198,8 +201,8 @@ export function mountHeroScene(
   scene.environmentIntensity = 0.85;
 
   const camera = new PerspectiveCamera(33, 1, 0.1, 50);
-  camera.position.set(0, 0.22, 6.45);
-  camera.lookAt(0, -0.06, 0);
+  camera.position.set(0, 0.2, 6.28);
+  camera.lookAt(0, -0.05, 0);
 
   // Studio 3-point rig + reactive edition under-glow kicker.
   const hemi = new HemisphereLight(0xfff9f0, 0x18191e, 0.8);
@@ -229,15 +232,17 @@ export function mountHeroScene(
     roughness: 0.2,
   });
   const ledMat = new MeshBasicMaterial({ color: currentAccent.clone() });
-  const screenMat = new MeshBasicMaterial({ color: 0xffffff });
+  // Disable tone mapping on the UI plane so real screenshot colors, contrast, and text stay 1:1 faithful.
+  const screenMat = new MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
   const glassMat = new MeshPhysicalMaterial({
     color: 0xffffff,
     transparent: true,
-    opacity: 0.035,
-    roughness: 0.06,
-    metalness: 0.04,
-    clearcoat: 1,
-    clearcoatRoughness: 0.05,
+    opacity: 0.01,
+    roughness: 0.04,
+    metalness: 0,
+    clearcoat: 0.35,
+    clearcoatRoughness: 0.03,
+    depthWrite: false,
   });
 
   const extraTextures: Texture[] = [];
@@ -524,7 +529,7 @@ export function mountHeroScene(
   host.addEventListener("pointerleave", onPointerLeave);
 
   const loader = new TextureLoader();
-  const maxAnisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
   let currentUrl = "";
   let readySent = false;
   let running = false;
@@ -595,6 +600,10 @@ export function mountHeroScene(
       }
       tex.colorSpace = SRGBColorSpace;
       tex.anisotropy = maxAnisotropy;
+      tex.magFilter = LinearFilter;
+      tex.minFilter = LinearMipmapLinearFilter;
+      tex.generateMipmaps = true;
+      tex.needsUpdate = true;
       const old = screenMat.map;
       screenMat.map = tex;
       screenMat.needsUpdate = true;
